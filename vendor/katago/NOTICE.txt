@@ -1,0 +1,11 @@
+KataGo Neural Network Weights Notice
+====================================
+
+Model: kata1-b6c96-s175395328-d26788732 (KataGo v8, 6-block 96-channel ResNet)
+Source: KataGo Distributed Training (https://katagotraining.org/)
+Upstream Engine & Architecture: David J. Wu (lightvector/KataGo)
+License: MIT License (see https://github.com/lightvector/KataGo/blob/master/LICENSE)
+
+The weights in kata1-b6c96.fp16.bin were losslessly converted from the official
+KataGo v8 text checkpoint into FP16 with pre-folded BatchNorm parameters for
+fast, zero-dependency offline browser inference in go-9x9-master.
