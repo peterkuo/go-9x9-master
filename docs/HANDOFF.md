@@ -15,3 +15,9 @@
 
 ## 下一步
 - 等待使用者於 `http://192.168.1.25:4195` 試玩確認並指示「發布」後，再進行 `git init`、提交、`gh` 推送與 `webApps` 目錄登記。
+
+## 補推與公開上架紀錄（2026-12-26）
+- **GitHub 儲存庫**：[peterkuo/go-9x9-master](https://github.com/peterkuo/go-9x9-master)（public，`main`）
+- **正式網址 / Pages**：[https://peterkuo.github.io/go-9x9-master/](https://peterkuo.github.io/go-9x9-master/)（`main` / `/` 已啟用）
+- **交付版本**：`v002`（程式提交 `cdf3535e4c57d3c4fe5cb5cb857906f3eb93a7c9`，純交接紀錄不升版）
+- **公開目錄佇列**：已投遞進 `webapp-kit` `directory-queue`，待全批補推完成後合批同步至 `webApps`。
