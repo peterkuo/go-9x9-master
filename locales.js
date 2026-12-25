@@ -119,6 +119,12 @@ const baseEn = {
   importFail: 'Could not parse SGF or notation. Check the format and try again.',
   shareBoard: 'Share board image + link',
   shareBoardDesc: 'Export crisp PNG board with position link',
+  shareApp: 'Share this app',
+  shareAppDesc: 'Share the clean official app link (never includes private game state)',
+  errBannerText: 'Something went wrong. Your saved settings stay safe locally.',
+  errResetBtn: 'Reset settings',
+  errReloadBtn: 'Reload',
+  errDismiss: 'Dismiss',
   showQr: 'QR Code',
   showQrDesc: 'Scan to open this exact board',
   qrCaption: 'Scan to open this board on another phone or tablet.',
@@ -295,6 +301,12 @@ const overrides = {
     importFail: '無法解析棋譜或盤面碼，請確認格式後重試。',
     shareBoard: '分享棋盤圖片＋連結',
     shareBoardDesc: '匯出高解析 PNG 棋盤與目前局面網址',
+    shareApp: '分享這個應用程式',
+    shareAppDesc: '分享乾淨的正式網址（不含私人棋局或房間碼）',
+    errBannerText: '發生非預期錯誤，您可以重設設定或重新載入以恢復。',
+    errResetBtn: '重設設定',
+    errReloadBtn: '重新載入',
+    errDismiss: '關閉',
     showQr: 'QR Code',
     showQrDesc: '掃碼立即開啟相同局面',
     qrCaption: '用另一支手機或平板掃碼，立即開啟相同盤面。',
@@ -468,6 +480,12 @@ const overrides = {
     importFail: '无法解析棋谱或盘面码，请检查格式后重试。',
     shareBoard: '分享棋盘图片＋链接',
     shareBoardDesc: '导出高清 PNG 棋盘与当前局面网址',
+    shareApp: '分享此应用',
+    shareAppDesc: '分享干净的正式网址（不含私人棋局或房间号）',
+    errBannerText: '发生意外错误，您可以重置设置或重新加载以恢复。',
+    errResetBtn: '重置设置',
+    errReloadBtn: '重新加载',
+    errDismiss: '关闭',
     showQr: '二维码',
     showQrDesc: '扫码立即打开相同局面',
     qrCaption: '用另一部手机或平板扫码，立即打开相同盘面。',
@@ -689,63 +707,153 @@ const masterOverrides = {
   },
   "ja": {
     "appTitle": "9路囲碁マスター",
-    "level6": "Lv.6 グランドマスター"
+    "level6": "Lv.6 グランドマスター",
+    "shareApp": "このアプリを共有",
+    "shareAppDesc": "公式リンクのみを安全に共有（対局データは含みません）",
+    "errBannerText": "予期しないエラーが発生しました。設定をリセットするか再読み込みしてください。",
+    "errResetBtn": "設定をリセット",
+    "errReloadBtn": "再読み込み",
+    "errDismiss": "閉じる"
   },
   "ko": {
     "appTitle": "9×9 바둑 마스터",
-    "level6": "Lv.6 그랜드마스터"
+    "level6": "Lv.6 그랜드마스터",
+    "shareApp": "이 앱 공유",
+    "shareAppDesc": "개인 대국 정보 없이 공식 앱 링크만 공유",
+    "errBannerText": "예기치 않은 오류가 발생했습니다. 설정을 초기화하거나 새로고침하세요.",
+    "errResetBtn": "설정 초기화",
+    "errReloadBtn": "새로고침",
+    "errDismiss": "닫기"
   },
   "es": {
     "appTitle": "Maestro de Go 9×9",
-    "level6": "Nv.6 Gran Maestro"
+    "level6": "Nv.6 Gran Maestro",
+    "shareApp": "Compartir esta app",
+    "shareAppDesc": "Comparte el enlace oficial limpio (sin datos privados)",
+    "errBannerText": "Ocurrió un error inesperado. Puedes restablecer los ajustes o recargar.",
+    "errResetBtn": "Restablecer ajustes",
+    "errReloadBtn": "Recargar",
+    "errDismiss": "Cerrar"
   },
   "pt": {
     "appTitle": "Mestre de Go 9×9",
-    "level6": "Nv.6 Grande Mestre"
+    "level6": "Nv.6 Grande Mestre",
+    "shareApp": "Compartilhar este app",
+    "shareAppDesc": "Compartilhe o link oficial limpo (sem dados privados)",
+    "errBannerText": "Ocorreu um erro inesperado. Você pode redefinir as configurações ou recarregar.",
+    "errResetBtn": "Redefinir",
+    "errReloadBtn": "Recarregar",
+    "errDismiss": "Fechar"
   },
   "fr": {
     "appTitle": "Maître de Go 9×9",
-    "level6": "Niv.6 Grand Maître"
+    "level6": "Niv.6 Grand Maître",
+    "shareApp": "Partager cette application",
+    "shareAppDesc": "Partagez le lien officiel propre (sans données privées)",
+    "errBannerText": "Une erreur inattendue s'est produite. Réinitialisez ou rechargez la page.",
+    "errResetBtn": "Réinitialiser",
+    "errReloadBtn": "Recharger",
+    "errDismiss": "Fermer"
   },
   "de": {
     "appTitle": "9×9 Go-Meister",
-    "level6": "St.6 Großmeister"
+    "level6": "St.6 Großmeister",
+    "shareApp": "Diese App teilen",
+    "shareAppDesc": "Sauberen offiziellen Link teilen (ohne private Spieldaten)",
+    "errBannerText": "Ein unerwarteter Fehler ist aufgetreten. Einstellungen zurücksetzen oder neu laden.",
+    "errResetBtn": "Zurücksetzen",
+    "errReloadBtn": "Neu laden",
+    "errDismiss": "Schließen"
   },
   "it": {
     "appTitle": "Maestro di Go 9×9",
-    "level6": "Lv.6 Grande Maestro"
+    "level6": "Lv.6 Grande Maestro",
+    "shareApp": "Condividi questa app",
+    "shareAppDesc": "Condividi il link ufficiale pulito (senza dati privati)",
+    "errBannerText": "Si è verificato un errore imprevisto. Reimposta le impostazioni o ricarica.",
+    "errResetBtn": "Reimposta",
+    "errReloadBtn": "Ricarica",
+    "errDismiss": "Chiudi"
   },
   "ru": {
     "appTitle": "Мастер Го 9×9",
-    "level6": "Ур.6 Гроссмейстер"
+    "level6": "Ур.6 Гроссмейстер",
+    "shareApp": "Поделиться приложением",
+    "shareAppDesc": "Чистая официальная ссылка (без личных данных партии)",
+    "errBannerText": "Произошла непредвиденная ошибка. Сбросьте настройки или перезагрузите страницу.",
+    "errResetBtn": "Сбросить настройки",
+    "errReloadBtn": "Перезагрузить",
+    "errDismiss": "Закрыть"
   },
   "tr": {
     "appTitle": "9×9 Go Ustası",
-    "level6": "Sv.6 Büyükusta"
+    "level6": "Sv.6 Büyükusta",
+    "shareApp": "Bu uygulamayı paylaş",
+    "shareAppDesc": "Temiz resmi bağlantıyı paylaş (özel oyun verisi içermez)",
+    "errBannerText": "Beklenmeyen bir hata oluştu. Ayarları sıfırlayabilir veya yeniden yükleyebilirsiniz.",
+    "errResetBtn": "Ayarları sıfırla",
+    "errReloadBtn": "Yeniden yükle",
+    "errDismiss": "Kapat"
   },
   "ar": {
     "appTitle": "أستاذ غو 9×9",
-    "level6": "مستوى 6 أستاذ كبير"
+    "level6": "مستوى 6 أستاذ كبير",
+    "shareApp": "مشاركة هذا التطبيق",
+    "shareAppDesc": "مشاركة الرابط الرسمي النظيف (دون بيانات لعب خاصة)",
+    "errBannerText": "حدث خطأ غير متوقع. يمكنك إعادة ضبط الإعدادات أو إعادة التحميل.",
+    "errResetBtn": "إعادة ضبط الإعدادات",
+    "errReloadBtn": "إعادة التحميل",
+    "errDismiss": "إغلاق"
   },
   "hi": {
     "appTitle": "9×9 गो मास्टर",
-    "level6": "स्तर 6 ग्रैंडमास्टर"
+    "level6": "स्तर 6 ग्रैंडमास्टर",
+    "shareApp": "यह ऐप साझा करें",
+    "shareAppDesc": "साफ़ आधिकारिक लिंक साझा करें (कोई निजी गेम डेटा नहीं)",
+    "errBannerText": "एक अप्रत्याशित त्रुटि हुई। आप सेटिंग रीसेट कर सकते हैं या पुनः लोड करें।",
+    "errResetBtn": "सेटिंग रीसेट करें",
+    "errReloadBtn": "पुनः लोड करें",
+    "errDismiss": "बंद करें"
   },
   "bn": {
     "appTitle": "৯×৯ গো মাস্টার",
-    "level6": "স্তর ৬ গ্র্যান্ডমাস্টার"
+    "level6": "স্তর ৬ গ্র্যান্ডমাস্টার",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন",
+    "shareAppDesc": "পরিষ্কার অফিসিয়াল লিংক শেয়ার করুন (কোনো ব্যক্তিগত ডেটা নেই)",
+    "errBannerText": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। সেটিংস রিসেট করুন বা পুনরায় লোড করুন।",
+    "errResetBtn": "সেটিংস রিসেট",
+    "errReloadBtn": "পুনরায় লোড",
+    "errDismiss": "বন্ধ করুন"
   },
   "id": {
     "appTitle": "Master Go 9×9",
-    "level6": "Lv.6 Grandmaster"
+    "level6": "Lv.6 Grandmaster",
+    "shareApp": "Bagikan aplikasi ini",
+    "shareAppDesc": "Bagikan tautan resmi yang bersih (tanpa data permainan pribadi)",
+    "errBannerText": "Terjadi kesalahan tak terduga. Atur ulang pengaturan atau muat ulang halaman.",
+    "errResetBtn": "Atur ulang",
+    "errReloadBtn": "Muat ulang",
+    "errDismiss": "Tutup"
   },
   "vi": {
     "appTitle": "Đại kiện tướng Cờ Vây 9×9",
-    "level6": "Cấp 6 Đại kiện tướng"
+    "level6": "Cấp 6 Đại kiện tướng",
+    "shareApp": "Chia sẻ ứng dụng này",
+    "shareAppDesc": "Chia sẻ liên kết chính thức sạch (không kèm dữ liệu ván riêng tư)",
+    "errBannerText": "Đã xảy ra lỗi không mong muốn. Bạn có thể đặt lại cài đặt hoặc tải lại.",
+    "errResetBtn": "Đặt lại cài đặt",
+    "errReloadBtn": "Tải lại",
+    "errDismiss": "Đóng"
   },
   "th": {
     "appTitle": "เซียนโกะ 9×9",
-    "level6": "ระดับ 6 แกรนด์มาสเตอร์"
+    "level6": "ระดับ 6 แกรนด์มาสเตอร์",
+    "shareApp": "แชร์แอปนี้",
+    "shareAppDesc": "แชร์ลิงก์ทางการที่ปลอดภัย (ไม่มีข้อมูลเกมส่วนตัว)",
+    "errBannerText": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้",
+    "errResetBtn": "รีเซ็ตการตั้งค่า",
+    "errReloadBtn": "โหลดใหม่",
+    "errDismiss": "ปิด"
   }
 };
 for (const [c, ov] of Object.entries(masterOverrides)) {

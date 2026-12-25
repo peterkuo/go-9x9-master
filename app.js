@@ -6,6 +6,8 @@
   const Classics = GoClassics;
   const P2P = GoP2P;
 
+  const PREFS_KEY = 'go-9x9-master.prefs';
+  const PREFS_SCHEMA = 1;
   const LANG_KEY = 'go-9x9-master.language';
   const LEVEL_KEY = 'go-9x9-master.level';
   const KOMI_KEY = 'go-9x9-master.komi';
@@ -28,6 +30,7 @@
     backToStudyBtn: $('backToStudyBtn'),
     localAssistSelect: $('localAssistSelect'),
     pvpRulesBtn: $('pvpRulesBtn'),
+    shareResultBtn: $('shareResultBtn'),
     statusMeta: $('statusMeta'),
     scoringBanner: $('scoringBanner'),
     scoringHeadline: $('scoringHeadline'),
@@ -106,6 +109,7 @@
     shareRoomLinkBtn: $('shareRoomLinkBtn'),
     shareRoomQrBtn: $('shareRoomQrBtn'),
     shareRoomDesc: $('shareRoomDesc'),
+    shareAppBtn: $('shareAppBtn'),
     shareBoardBtn: $('shareBoardBtn'),
     showQrBtn: $('showQrBtn'),
     copyShareUrlBtn: $('copyShareUrlBtn'),
@@ -138,6 +142,11 @@
     pvpCopyBtn: $('pvpCopyBtn'),
     pvpLeaveBtn: $('pvpLeaveBtn'),
     pvpErrorText: $('pvpErrorText'),
+    errorEscape: $('errorEscape'),
+    errorEscapeMsg: $('errorEscapeMsg'),
+    errorResetBtn: $('errorResetBtn'),
+    errorReloadBtn: $('errorReloadBtn'),
+    errorDismissBtn: $('errorDismissBtn'),
     appToast: $('appToast')
   };
 
@@ -180,13 +189,76 @@
   let myScoreAgreed = false;
   let peerScoreAgreed = false;
 
-  // Storage helpers
+  // Storage helpers (strictly getItem/setItem/removeItem for archive isolation)
   function safeGet(k, fb) {
     try { return localStorage.getItem(k) ?? fb; } catch { return fb; }
   }
   function safeSet(k, v) {
     try { localStorage.setItem(k, String(v)); } catch {}
   }
+  function safeRemove(k) {
+    try { localStorage.removeItem(k); } catch {}
+  }
+
+  function validLangPref(v) {
+    return v === 'auto' || (typeof v === 'string' && Boolean(messages[v]));
+  }
+  function validEvalStrength(v) {
+    return v === 'fast' || v === 'deep' || v === 'ultra';
+  }
+  function validKomi(v) {
+    const n = Number(v);
+    return Number.isFinite(n) && E.KOMI_OPTIONS.includes(n) ? n : E.DEFAULT_KOMI;
+  }
+
+  function loadPrefs() {
+    let parsed = null;
+    const raw = safeGet(PREFS_KEY, '');
+    if (raw) {
+      try {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object' && obj.schemaVersion === PREFS_SCHEMA) {
+          parsed = obj;
+        }
+      } catch {
+        parsed = null;
+      }
+    }
+    const langVal = parsed && validLangPref(parsed.lang) ? parsed.lang : safeGet(LANG_KEY, 'auto');
+    const levelRaw = parsed ? parsed.level : safeGet(LEVEL_KEY, '3');
+    const komiRaw = parsed ? parsed.komi : safeGet(KOMI_KEY, String(E.DEFAULT_KOMI));
+    const evalRaw = parsed ? parsed.evalStrength : safeGet(EVAL_STRENGTH_KEY, 'deep');
+    return {
+      langPref: validLangPref(langVal) ? langVal : 'auto',
+      aiLevel: Math.max(1, Math.min(6, Math.round(Number(levelRaw) || 3))),
+      defaultKomi: validKomi(komiRaw),
+      evalStrength: validEvalStrength(evalRaw) ? evalRaw : 'deep'
+    };
+  }
+
+  function savePrefs() {
+    const payload = {
+      schemaVersion: PREFS_SCHEMA,
+      lang: langPref,
+      level: aiLevel,
+      komi: defaultKomi,
+      evalStrength
+    };
+    safeSet(PREFS_KEY, JSON.stringify(payload));
+    safeSet(LANG_KEY, langPref);
+    safeSet(LEVEL_KEY, aiLevel);
+    safeSet(KOMI_KEY, defaultKomi);
+    safeSet(EVAL_STRENGTH_KEY, evalStrength);
+  }
+
+  // Global error escape hatch (friendly self-recovery without breaking normal UI)
+  function showErrorEscape() {
+    if (!el.errorEscape) return;
+    if (el.errorEscapeMsg) el.errorEscapeMsg.textContent = t('errBannerText');
+    el.errorEscape.hidden = false;
+  }
+  window.addEventListener('error', () => { showErrorEscape(); });
+  window.addEventListener('unhandledrejection', () => { showErrorEscape(); });
 
   // Translation helper
   function t(key, vars) {
@@ -200,11 +272,15 @@
     return s;
   }
 
-  // Toast near trigger element (top-layer popover="manual")
+  // Toast near trigger element (top-layer popover="manual", 1.8s smooth fade, zero layout shift)
   let toastTimer = null;
+  let toastHideTimer = null;
   function showToast(text, anchorEl) {
     const box = el.appToast;
     if (!box) return;
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (toastHideTimer) { clearTimeout(toastHideTimer); toastHideTimer = null; }
+    box.classList.remove('is-leaving');
     box.textContent = text;
     try {
       if (box.matches(':popover-open')) box.hidePopover();
@@ -226,10 +302,13 @@
     box.style.position = 'fixed';
     box.style.left = Math.round(left) + 'px';
     box.style.top = Math.round(top) + 'px';
-    if (toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
-      try { box.hidePopover(); } catch { box.style.display = 'none'; }
-    }, 2400);
+      box.classList.add('is-leaving');
+      toastHideTimer = setTimeout(() => {
+        try { box.hidePopover(); } catch { box.style.display = 'none'; }
+        box.classList.remove('is-leaving');
+      }, 200);
+    }, 1800);
   }
 
   function copyText(text, anchorEl) {
@@ -285,10 +364,31 @@
     }
   }
 
+  function buildCanonicalAppUrl() {
+    if (location.protocol === 'file:' || !location.origin || location.origin === 'null') {
+      return 'https://peterkuo.github.io/go-9x9-master/';
+    }
+    return location.origin + location.pathname;
+  }
+
+  function shareCleanApp(anchorEl) {
+    const url = buildCanonicalAppUrl();
+    if (navigator.share) {
+      navigator.share({
+        title: t('appTitle'),
+        text: t('soloAiDesc'),
+        url
+      }).catch(err => {
+        if (err && err.name === 'AbortError') return;
+        copyText(url, anchorEl);
+      });
+    } else {
+      copyText(url, anchorEl);
+    }
+  }
+
   function buildShareUrl() {
-    const base = location.protocol === 'file:'
-      ? 'https://peterkuo.github.io/go-9x9-master/'
-      : (location.origin + location.pathname);
+    const base = buildCanonicalAppUrl();
     const u = new URL(base);
     if (mode === 'online' && pvpRoomCode) {
       u.searchParams.set('room', pvpRoomCode);
@@ -410,6 +510,17 @@
     const svg = el.boardSvg;
     svg.replaceChildren();
 
+    // Subtle radial stone gradients for realistic slate & clamshell shading
+    const defs = svgEl('defs', null, svg);
+    const bGrad = svgEl('radialGradient', { id: 'stoneBlackGrad', cx: '34%', cy: '30%', r: '70%' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': '#50504a' }, bGrad);
+    svgEl('stop', { offset: '42%', 'stop-color': '#232320' }, bGrad);
+    svgEl('stop', { offset: '100%', 'stop-color': '#0d0d0c' }, bGrad);
+    const wGrad = svgEl('radialGradient', { id: 'stoneWhiteGrad', cx: '32%', cy: '28%', r: '72%' }, defs);
+    svgEl('stop', { offset: '0%', 'stop-color': '#ffffff' }, wGrad);
+    svgEl('stop', { offset: '62%', 'stop-color': '#f1eee4' }, wGrad);
+    svgEl('stop', { offset: '100%', 'stop-color': '#d2cbb9' }, wGrad);
+
     // Board grid
     for (let i = 0; i < E.SIZE; i++) {
       const pos = PAD + i * STEP;
@@ -417,9 +528,9 @@
       svgEl('line', { x1: pos, y1: PAD, x2: pos, y2: PAD + 8 * STEP, stroke: '#49381f', 'stroke-width': i === 0 || i === 8 ? 2 : 1.2 }, svg);
 
       // Coordinates
-      const colTxt = svgEl('text', { x: pos, y: 20, 'text-anchor': 'middle', 'font-size': 12, fill: '#5d4726', 'font-weight': 600 }, svg);
+      const colTxt = svgEl('text', { x: pos, y: 20, 'text-anchor': 'middle', 'font-size': 12, fill: '#4d3a1c', 'font-weight': 700 }, svg);
       colTxt.textContent = E.COL_LABELS[i];
-      const rowTxt = svgEl('text', { x: 16, y: pos + 4, 'text-anchor': 'middle', 'font-size': 12, fill: '#5d4726', 'font-weight': 600 }, svg);
+      const rowTxt = svgEl('text', { x: 16, y: pos + 4, 'text-anchor': 'middle', 'font-size': 12, fill: '#4d3a1c', 'font-weight': 700 }, svg);
       rowTxt.textContent = String(E.SIZE - i);
     }
 
@@ -469,17 +580,12 @@
 
       const g = svgEl('g', isDead ? { opacity: 0.42 } : null, svg);
       // Subtle shadow
-      svgEl('circle', { cx: cx + 1.5, cy: cy + 2, r: 20.5, fill: 'rgba(0,0,0,0.22)' }, g);
+      svgEl('circle', { cx: cx + 1.5, cy: cy + 2.2, r: 20.5, fill: 'rgba(0,0,0,0.24)' }, g);
       svgEl('circle', {
         cx, cy, r: 20.5,
-        fill: v === E.BLACK ? '#1f1f1d' : '#fbfaf5',
-        stroke: v === E.BLACK ? '#0a0a09' : '#9c9586',
-        'stroke-width': 1.4
-      }, g);
-      // Specular highlight
-      svgEl('circle', {
-        cx: cx - 6, cy: cy - 6, r: 5.5,
-        fill: v === E.BLACK ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.85)'
+        fill: v === E.BLACK ? 'url(#stoneBlackGrad)' : 'url(#stoneWhiteGrad)',
+        stroke: v === E.BLACK ? '#0a0a09' : '#8f8776',
+        'stroke-width': 1.2
       }, g);
 
       if (isDead) {
@@ -529,9 +635,9 @@
         const cy = PAD + ev.r * STEP;
         const isBest = i === 0;
         svgEl('circle', {
-          cx, cy, r: isBest ? 17 : 14.5,
-          fill: isBest ? 'rgba(56,87,74,0.92)' : 'rgba(56,87,74,0.66)',
-          stroke: '#f7f5ee', 'stroke-width': isBest ? 2 : 1.2,
+          cx, cy, r: isBest ? 17.5 : 15,
+          fill: isBest ? 'rgba(46,74,62,0.96)' : 'rgba(46,74,62,0.86)',
+          stroke: '#f7f5ee', 'stroke-width': isBest ? 2.1 : 1.3,
           'pointer-events': 'none'
         }, svg);
         const pct = Math.round(ev.winRate * 100) + '%';
@@ -547,6 +653,7 @@
 
   function svgPointToIdx(clientX, clientY) {
     const rect = el.boardSvg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return -1;
     const x = ((clientX - rect.left) / rect.width) * 460;
     const y = ((clientY - rect.top) / rect.height) * 460;
     const c = Math.round((x - PAD) / STEP);
@@ -669,6 +776,7 @@
     el.localAssistSelect.hidden = mode !== 'local';
     el.pvpRulesBtn.hidden = mode !== 'online';
     el.backToStudyBtn.hidden = !studyReturnSnapshot || mode === 'study';
+    el.shareResultBtn.hidden = state.status !== 'finished';
 
     el.playBar.hidden = mode === 'setup' || mode === 'study';
     el.setupBar.hidden = mode !== 'setup';
@@ -794,6 +902,7 @@
       el.moveLog.appendChild(chip);
     }
     el.moveLog.scrollLeft = el.moveLog.scrollWidth;
+    el.moveLog.scrollTop = el.moveLog.scrollHeight;
   }
 
   // Setup Mode (Endgame / Tsumego editor)
@@ -923,6 +1032,10 @@
     el.studyFirstBtn.disabled = studyIndex === 0;
     el.studyPrevBtn.disabled = studyIndex === 0;
     el.studyNextBtn.disabled = studyIndex >= studyMoves.length;
+    const activeChip = el.studyMoves.querySelector('.move-chip.active');
+    if (activeChip) {
+      el.studyMoves.scrollLeft = Math.max(0, activeChip.offsetLeft - el.studyMoves.clientWidth / 2 + activeChip.offsetWidth / 2);
+    }
   }
 
   // P2P Room Logic
@@ -1156,6 +1269,13 @@
     el.language.value = langPref;
 
     el.studySearch.placeholder = t('studySearchPlaceholder');
+    el.quickShareBtn.setAttribute('aria-label', t('share'));
+    el.quickShareBtn.setAttribute('title', t('share'));
+    el.help.setAttribute('aria-label', t('help'));
+    el.help.setAttribute('title', t('help'));
+    el.levelSelect.setAttribute('aria-label', t('soloAiMode'));
+    el.language.setAttribute('aria-label', t('autoLang'));
+    el.evalStrengthSelect.setAttribute('aria-label', t('evaluate'));
 
     // R042: Other apps link in Help dialog footer (created via setAttribute to keep offline.html regex clean)
     const footer = el.helpDialog.querySelector('footer');
@@ -1195,14 +1315,14 @@
   });
 
   el.levelSelect.addEventListener('change', () => {
-    aiLevel = Number(el.levelSelect.value) || 3;
-    safeSet(LEVEL_KEY, aiLevel);
+    aiLevel = Math.max(1, Math.min(6, Number(el.levelSelect.value) || 3));
+    savePrefs();
     renderAll();
   });
 
   el.language.addEventListener('change', () => {
-    langPref = el.language.value;
-    safeSet(LANG_KEY, langPref);
+    langPref = validLangPref(el.language.value) ? el.language.value : 'auto';
+    savePrefs();
     applyLanguage();
   });
 
@@ -1272,8 +1392,8 @@
   });
 
   el.evalStrengthSelect.addEventListener('change', () => {
-    evalStrength = el.evalStrengthSelect.value;
-    safeSet(EVAL_STRENGTH_KEY, evalStrength);
+    evalStrength = validEvalStrength(el.evalStrengthSelect.value) ? el.evalStrengthSelect.value : 'deep';
+    savePrefs();
     if (evalOn) renderAll();
   });
 
@@ -1347,8 +1467,8 @@
     cancelAI();
     stopStudyAutoPlay();
     leavePvpQuietly();
-    defaultKomi = selectedNewKomi;
-    safeSet(KOMI_KEY, defaultKomi);
+    defaultKomi = validKomi(selectedNewKomi);
+    savePrefs();
     humanColor = selectedNewSide;
     if (mode === 'online' || mode === 'spectate' || mode === 'study' || mode === 'setup') mode = 'ai';
     studyReturnSnapshot = null;
@@ -1506,6 +1626,8 @@
   });
 
   // Share Dialog
+  el.shareResultBtn.addEventListener('click', () => shareCleanApp(el.shareResultBtn));
+  el.shareAppBtn.addEventListener('click', () => shareCleanApp(el.shareAppBtn));
   el.shareBoardBtn.addEventListener('click', () => exportBoardPng(el.shareBoardBtn));
   el.showQrBtn.addEventListener('click', () => {
     el.shareDialog.close();
@@ -1546,6 +1668,9 @@
       return;
     }
     startPvpSession('guest', code, defaultKomi, 'off');
+  });
+  el.pvpCodeInput.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') { ev.preventDefault(); el.pvpJoinBtn.click(); }
   });
   el.pvpStartLocalBtn.addEventListener('click', () => {
     el.pvpDialog.close();
@@ -1593,20 +1718,60 @@
     pvpSession.send({ type: 'assist_resp', accepted: false, rule: prop });
   });
 
+  // Error escape hatch controls
+  el.errorResetBtn.addEventListener('click', () => {
+    for (const k of [PREFS_KEY, LANG_KEY, LEVEL_KEY, KOMI_KEY, EVAL_STRENGTH_KEY]) safeRemove(k);
+    langPref = 'auto';
+    aiLevel = 3;
+    defaultKomi = E.DEFAULT_KOMI;
+    evalStrength = 'deep';
+    el.evalStrengthSelect.value = evalStrength;
+    state = E.createState({ komi: defaultKomi });
+    mode = 'ai';
+    el.errorEscape.hidden = true;
+    applyLanguage();
+  });
+  el.errorReloadBtn.addEventListener('click', () => { history.go(0); });
+  el.errorDismissBtn.addEventListener('click', () => { el.errorEscape.hidden = true; });
+
+  // Unified keyboard shortcuts (? opens Help, Esc closes native dialogs / error banner)
+  document.addEventListener('keydown', ev => {
+    if (ev.defaultPrevented) return;
+    if (ev.key === 'Escape' && el.errorEscape && !el.errorEscape.hidden && !document.querySelector('dialog[open]')) {
+      el.errorEscape.hidden = true;
+      return;
+    }
+    const target = ev.target;
+    const tag = target && target.tagName ? target.tagName : '';
+    const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (target && target.isContentEditable);
+    if (ev.key === '?' && !typing && !ev.ctrlKey && !ev.metaKey && !ev.altKey && !document.querySelector('dialog[open]')) {
+      ev.preventDefault();
+      el.helpDialog.showModal();
+    }
+  });
+
+  // Close dialogs smoothly when clicking the backdrop outside the card
+  for (const dlg of [el.helpDialog, el.newGameDialog, el.modesDialog, el.studyDialog, el.ioDialog, el.shareDialog, el.qrDialog, el.pvpDialog]) {
+    if (!dlg) continue;
+    dlg.addEventListener('click', ev => {
+      if (ev.target === dlg) dlg.close();
+    });
+  }
+
   // Expose update-safety check for site.js
   window.__go9x9MasterCanUpdate = () => state.history.length === 0 && !pvpSession;
 
-  // Initialize from storage & URL parameters
+  // Initialize from versioned preferences storage & URL parameters
   if (typeof RELEASE !== 'undefined') el.version.textContent = RELEASE;
-  langPref = safeGet(LANG_KEY, 'auto');
+  const prefs = loadPrefs();
+  langPref = prefs.langPref;
   const urlParams = new URLSearchParams(location.search);
   const urlLang = matchLanguage(urlParams.get('lang'));
   if (urlLang) langPref = urlLang;
 
-  aiLevel = Math.max(1, Math.min(6, Number(safeGet(LEVEL_KEY, '3')) || 3));
-  defaultKomi = Number(safeGet(KOMI_KEY, String(E.DEFAULT_KOMI)));
-  if (!Number.isFinite(defaultKomi)) defaultKomi = E.DEFAULT_KOMI;
-  evalStrength = safeGet(EVAL_STRENGTH_KEY, 'deep');
+  aiLevel = prefs.aiLevel;
+  defaultKomi = prefs.defaultKomi;
+  evalStrength = prefs.evalStrength;
   el.evalStrengthSelect.value = evalStrength;
 
   state = E.createState({ komi: defaultKomi });
