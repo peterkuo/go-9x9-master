@@ -4,6 +4,7 @@
 // Follows TaiOne board-game terminology: 悔棋/前進 (no 重做), 關閉/雙方/僅黑方/僅白方 (no 讓子).
 const baseEn = {
   autoLang: 'Auto',
+  languageLabel: 'Language',
   appTitle: '9×9 Go',
   help: 'Help',
   close: 'Close',
@@ -82,8 +83,12 @@ const baseEn = {
   setupShare: 'Share',
   setupHint: 'Select a brush, then tap intersections on the board.',
   setupClear: 'Clear board',
+  setupClearConfirm: 'Tap again to clear',
   setupCancel: 'Cancel',
   setupStart: 'Start playing',
+  modelLoadFailed: 'Could not load KataGo neural network. Check connection and try again.',
+  aiLoadFallback: 'KataGo weights failed to load — played with lightweight AI.',
+  pvpReconnecting: 'Reconnecting to room…',
   studyStartChip: 'Start',
   studyPrev: 'Prev',
   studyPlay: 'Play',
@@ -697,17 +702,32 @@ const masterOverrides = {
   },
   "zh-TW": {
     "appTitle": "9×9 圍棋大師",
+    "languageLabel": "語言",
     "level6": "Lv.6 特級大師",
-    "soloAiDesc": "挑戰內建 KataGo b6c96 神經網路的 9×9 圍棋特級大師引擎"
+    "soloAiDesc": "挑戰內建 KataGo b6c96 神經網路的 9×9 圍棋特級大師引擎",
+    "setupClearConfirm": "再點一次清空",
+    "modelLoadFailed": "無法載入 KataGo 神經網路，請檢查連線後再試。",
+    "aiLoadFallback": "KataGo 權重載入失敗，本手改以輕量引擎代走。",
+    "pvpReconnecting": "正在重新連線至房間…"
   },
   "zh-CN": {
     "appTitle": "9×9 围棋大师",
+    "languageLabel": "语言",
     "level6": "Lv.6 特级大师",
-    "soloAiDesc": "挑战内置 KataGo b6c96 神经网络的 9×9 围棋特级大师引擎"
+    "soloAiDesc": "挑战内置 KataGo b6c96 神经网络的 9×9 围棋特级大师引擎",
+    "setupClearConfirm": "再点一次清空",
+    "modelLoadFailed": "无法加载 KataGo 神经网络，请检查网络后重试。",
+    "aiLoadFallback": "KataGo 权重加载失败，本手改由轻量引擎代走。",
+    "pvpReconnecting": "正在重新连接房间…"
   },
   "ja": {
     "appTitle": "9路囲碁マスター",
+    "languageLabel": "言語",
     "level6": "Lv.6 グランドマスター",
+    "setupClearConfirm": "もう一度押して消去",
+    "modelLoadFailed": "KataGo ニューラルネットを読み込めませんでした。",
+    "aiLoadFallback": "KataGo 読込失敗のため軽量エンジンで着手しました。",
+    "pvpReconnecting": "ルームに再接続中…",
     "shareApp": "このアプリを共有",
     "shareAppDesc": "公式リンクのみを安全に共有（対局データは含みません）",
     "errBannerText": "予期しないエラーが発生しました。設定をリセットするか再読み込みしてください。",

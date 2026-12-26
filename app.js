@@ -91,7 +91,6 @@
     studyLibraryBtn: $('studyLibraryBtn'),
     endgameBtn: $('endgameBtn'),
     ioModeBtn: $('ioModeBtn'),
-    notationModeBtn: $('notationModeBtn'),
     resignMenuBtn: $('resignMenuBtn'),
     studyDialog: $('studyDialog'),
     studySearch: $('studySearch'),
@@ -160,6 +159,7 @@
   let mode = 'ai'; // 'ai' | 'local' | 'online' | 'spectate' | 'study' | 'setup'
   let state = E.createState({ komi: defaultKomi });
   let hoverIdx = -1;
+  let kbIdx = -1;
   let evalOn = false;
   let evalResults = [];
   let aiThinking = false;
@@ -168,6 +168,8 @@
   // Setup mode state
   let setupBrush = E.BLACK;
   let setupBackupState = null;
+  let setupClearPending = false;
+  let setupClearTimer = null;
 
   // Study mode state
   let studyItem = null;
@@ -429,6 +431,26 @@
   // Core AI & Evaluation hooks (kept clean for go-9x9-master sync-ui.mjs patching)
   let evalSeq = 0;
   let aiSeq = 0;
+  let scoringSeq = 0;
+
+  function applyInitialDeadStonesAndRefine() {
+    const mySeq = ++scoringSeq;
+    const dead = AI.estimateDeadStones(state);
+    E.setDeadStonesMask(state, dead);
+    const snap = E.cloneState(state);
+    AI.estimateDeadStonesAsync(snap).then(refined => {
+      if (mySeq !== scoringSeq || state.status !== 'scoring') return;
+      E.setDeadStonesMask(state, refined);
+      if (mode === 'online' && pvpSession) {
+        scoreRev++;
+        myScoreAgreed = false;
+        peerScoreAgreed = false;
+        pvpSession.send({ type: 'score_dead', rev: scoreRev, mask: Array.from(state.deadStones) });
+        broadcastSpectatorState();
+      }
+      renderAll();
+    }).catch(() => {});
+  }
 
   function refreshEval() {
     evalSeq++;
@@ -445,7 +467,14 @@
         updateStatus();
         renderBoard();
       })
-      .catch(() => {});
+      .catch(() => {
+        if (seq !== evalSeq) return;
+        evalOn = false;
+        evalResults = [];
+        showToast(t('modelLoadFailed'), mode === 'study' ? el.studyEvalBtn : el.evalBtn);
+        updateStatus();
+        renderBoard();
+      });
   }
 
   function renderAll() {
@@ -479,14 +508,21 @@
         if (move) {
           const res = E.applyMoveIdx(state, move.idx);
           if (res.ok && res.scoring) {
-            const dead = AI.estimateDeadStones(state);
-            E.setDeadStonesMask(state, dead);
+            applyInitialDeadStonesAndRefine();
           }
         }
         renderAll();
       }).catch(() => {
         if (seq !== aiSeq) return;
         aiThinking = false;
+        showToast(t('aiLoadFallback'));
+        const fallbackMove = AI.chooseMove(snap, 5);
+        if (fallbackMove) {
+          const res = E.applyMoveIdx(state, fallbackMove.idx);
+          if (res.ok && res.scoring) {
+            applyInitialDeadStonesAndRefine();
+          }
+        }
         renderAll();
       });
     }, 40);
@@ -626,6 +662,19 @@
       }
     }
 
+    // Keyboard focus cursor
+    if (kbIdx >= 0 && kbIdx < E.CELLS) {
+      const kr = Math.floor(kbIdx / E.SIZE);
+      const kc = kbIdx % E.SIZE;
+      const kx = PAD + kc * STEP;
+      const ky = PAD + kr * STEP;
+      svgEl('rect', {
+        x: kx - 21, y: ky - 21, width: 42, height: 42, rx: 6,
+        fill: 'none', stroke: '#38574a', 'stroke-width': 2.6, 'stroke-dasharray': '5 3',
+        'pointer-events': 'none'
+      }, svg);
+    }
+
     // Evaluate overlay badges
     if (evalOn && evalResults.length > 0 && state.status === 'playing') {
       for (let i = 0; i < evalResults.length; i++) {
@@ -694,6 +743,7 @@
     // Scoring phase: tap any stone to toggle dead/alive group
     if (state.status === 'scoring') {
       if (state.board[idx] === E.EMPTY) return;
+      scoringSeq++;
       const res = E.toggleDeadGroup(state, idx);
       if (res.ok) {
         if (mode === 'online' && pvpSession) {
@@ -747,8 +797,7 @@
     if (!res.ok) return;
 
     if (res.scoring) {
-      const dead = AI.estimateDeadStones(state);
-      E.setDeadStonesMask(state, dead);
+      applyInitialDeadStonesAndRefine();
       scoreRev++;
       myScoreAgreed = false;
       peerScoreAgreed = false;
@@ -851,7 +900,9 @@
     el.passBtn.disabled = mode === 'spectate' || aiThinking || state.status !== 'playing' || (mode === 'ai' && state.turn !== humanColor) || (mode === 'online' && state.turn !== pvpMyColor);
     el.evalBtn.disabled = !canUseEval() || state.status !== 'playing';
     el.evalBtn.setAttribute('aria-pressed', String(evalOn && canUseEval()));
-    el.studyEvalBtn.setAttribute('aria-pressed', String(evalOn));
+    el.evalStrengthSelect.hidden = !(evalOn && state.status === 'playing' && canUseEval());
+    el.studyEvalBtn.disabled = studyGuessMode;
+    el.studyEvalBtn.setAttribute('aria-pressed', String(evalOn && !studyGuessMode));
   }
 
   function renderMoveLog() {
@@ -1094,6 +1145,9 @@
           if (el.pvpDialog.open) el.pvpDialog.close();
           showToast(t('pvpConnected'));
           renderAll();
+        } else if (st === 'reconnecting') {
+          el.pvpModalStatus.textContent = t('pvpReconnecting');
+          showToast(t('pvpReconnecting'));
         } else if (st === 'disconnected') {
           const msg = !navigator.onLine ? t('pvpSelfOffline') : t('pvpDisconnected');
           el.pvpModalStatus.textContent = msg;
@@ -1313,6 +1367,43 @@
     const idx = svgPointToIdx(ev.clientX, ev.clientY);
     handleBoardClick(idx);
   });
+  el.boardSvg.addEventListener('keydown', ev => {
+    const dirs = {
+      ArrowUp: [-1, 0],
+      ArrowDown: [1, 0],
+      ArrowLeft: [0, -1],
+      ArrowRight: [0, 1]
+    };
+    if (dirs[ev.key]) {
+      ev.preventDefault();
+      if (kbIdx < 0) {
+        kbIdx = 4 * E.SIZE + 4; // Center (E5)
+      } else {
+        const [dr, dc] = dirs[ev.key];
+        const r = Math.max(0, Math.min(E.SIZE - 1, Math.floor(kbIdx / E.SIZE) + dr));
+        const c = Math.max(0, Math.min(E.SIZE - 1, (kbIdx % E.SIZE) + dc));
+        kbIdx = r * E.SIZE + c;
+      }
+      renderBoard();
+    } else if (ev.key === 'Enter' || ev.key === ' ') {
+      ev.preventDefault();
+      if (kbIdx < 0) {
+        kbIdx = 4 * E.SIZE + 4;
+        renderBoard();
+      } else {
+        handleBoardClick(kbIdx);
+      }
+    } else if (ev.key === 'Escape' && kbIdx >= 0) {
+      kbIdx = -1;
+      renderBoard();
+    }
+  });
+  el.boardSvg.addEventListener('blur', () => {
+    if (kbIdx !== -1) {
+      kbIdx = -1;
+      renderBoard();
+    }
+  });
 
   el.levelSelect.addEventListener('change', () => {
     aiLevel = Math.max(1, Math.min(6, Number(el.levelSelect.value) || 3));
@@ -1509,10 +1600,6 @@
     el.ioImportInput.value = '';
     el.ioDialog.showModal();
   });
-  el.notationModeBtn.addEventListener('click', () => {
-    el.modesDialog.close();
-    el.quickShareBtn.click();
-  });
   el.resignMenuBtn.addEventListener('click', () => {
     el.modesDialog.close();
     if (state.status !== 'playing') return;
@@ -1539,17 +1626,36 @@
     state.komi = E.KOMI_OPTIONS[(idx + 1) % E.KOMI_OPTIONS.length];
     updateSetupUI();
   });
+  function resetSetupClearConfirm() {
+    setupClearPending = false;
+    if (setupClearTimer) { clearTimeout(setupClearTimer); setupClearTimer = null; }
+    el.setupClearBtn.classList.remove('danger-btn');
+    el.setupClearBtn.textContent = t('setupClear');
+  }
   el.setupClearBtn.addEventListener('click', () => {
+    let hasStone = false;
+    for (let i = 0; i < E.CELLS; i++) if (state.board[i] !== E.EMPTY) { hasStone = true; break; }
+    if (!hasStone) { resetSetupClearConfirm(); return; }
+    if (!setupClearPending) {
+      setupClearPending = true;
+      el.setupClearBtn.classList.add('danger-btn');
+      el.setupClearBtn.textContent = t('setupClearConfirm');
+      setupClearTimer = setTimeout(resetSetupClearConfirm, 3000);
+      return;
+    }
+    resetSetupClearConfirm();
     state.board.fill(E.EMPTY);
     state.initialBoard.fill(E.EMPTY);
     renderBoard();
   });
   el.setupCancelBtn.addEventListener('click', () => {
+    resetSetupClearConfirm();
     if (setupBackupState) state = setupBackupState;
     mode = 'ai';
     renderAll();
   });
   el.setupStartBtn.addEventListener('click', () => {
+    resetSetupClearConfirm();
     state = E.createState({ board: state.board, turn: state.turn, komi: state.komi });
     humanColor = state.turn;
     mode = 'ai';
@@ -1577,11 +1683,17 @@
       }, 900);
     }
   });
-  el.studyEvalBtn.addEventListener('click', () => { evalOn = !evalOn; renderAll(); });
+  el.studyEvalBtn.addEventListener('click', () => {
+    if (studyGuessMode) return;
+    evalOn = !evalOn;
+    renderAll();
+  });
   el.studyGuessBtn.addEventListener('click', () => {
     studyGuessMode = !studyGuessMode;
     el.studyGuessBtn.setAttribute('aria-pressed', String(studyGuessMode));
     el.studyStatus.textContent = '';
+    if (studyGuessMode && evalOn) evalOn = false;
+    renderAll();
   });
   el.studyTakeoverBtn.addEventListener('click', () => {
     stopStudyAutoPlay();
@@ -1626,7 +1738,7 @@
   });
 
   // Share Dialog
-  el.shareResultBtn.addEventListener('click', () => shareCleanApp(el.shareResultBtn));
+  el.shareResultBtn.addEventListener('click', () => el.quickShareBtn.click());
   el.shareAppBtn.addEventListener('click', () => shareCleanApp(el.shareAppBtn));
   el.shareBoardBtn.addEventListener('click', () => exportBoardPng(el.shareBoardBtn));
   el.showQrBtn.addEventListener('click', () => {

@@ -325,6 +325,15 @@ select, button, input, textarea {
 .move-slot-go { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .eval-slot.is-pair { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .end-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.end-slot-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.btn-icon svg { display: block; }
 
 .action-bar button, .action-bar select,
 .study-controls button, .setup-actions button {
@@ -479,6 +488,28 @@ dialog::backdrop {
   transition: background-color 140ms ease;
 }
 .icon-close:hover { background: var(--line); }
+
+.help-lang-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.help-lang-row label { font-size: 0.9rem; font-weight: 600; }
+.help-lang-row select {
+  min-height: var(--tap-min);
+  padding: 0 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.88rem;
+  min-width: 132px;
+}
 
 #helpDialog h3 { font-size: 0.96rem; margin: 14px 0 6px; }
 #helpDialog p { margin: 0 0 10px; font-size: 0.9rem; }
@@ -733,11 +764,17 @@ dialog::backdrop {
 }
 
 @media (max-width: 440px) {
-  .topbar { gap: 6px; }
-  .top-controls { width: 100%; justify-content: flex-end; }
-  #levelSelect { flex: 1; min-width: 0; }
-  #language { min-width: 6.4rem; max-width: 8rem; }
+  .topbar { gap: 6px; flex-wrap: nowrap; }
+  .title-group { gap: 4px 6px; }
+  #appTitle { font-size: 1.02rem; }
+  .version-line { font-size: 0.72rem; }
+  .top-controls { justify-content: flex-end; flex-shrink: 0; }
+  #levelSelect { min-width: 0; max-width: 118px; padding: 0 6px; font-size: 0.8rem; }
   .move-slot-go button { padding: 6px 4px; font-size: 0.8rem; gap: 3px; }
+  .end-slot-3 button { padding: 6px 4px; font-size: 0.82rem; gap: 4px; }
+  .study-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .study-controls .btn-label { font-size: 0.78rem; }
+  #studyEvalBtn { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -152,6 +152,23 @@ const GoP2P = (() => {
       if (pingTimer) { clearInterval(pingTimer); pingTimer = null; }
     }
 
+    function scheduleGuestReconnect() {
+      if (closed || role !== 'guest' || !everConnected) return;
+      if (guestReconnectTimer || guestReconnectAttempts >= 4) return;
+      guestReconnectAttempts++;
+      if (cb.onStatus) cb.onStatus('reconnecting', guestReconnectAttempts);
+      guestReconnectTimer = setTimeout(() => {
+        guestReconnectTimer = null;
+        if (closed || openReported) return;
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          startGuestOffer();
+        } else {
+          wsReconnectAttempts = 0;
+          connectSignal();
+        }
+      }, 2000 * guestReconnectAttempts);
+    }
+
     function startHeartbeat() {
       stopHeartbeat();
       lastPongAt = Date.now();
@@ -159,7 +176,9 @@ const GoP2P = (() => {
         if (!dc || dc.readyState !== 'open') return;
         if (Date.now() - lastPongAt > 18000) {
           stopHeartbeat();
+          openReported = false;
           if (cb.onStatus) cb.onStatus('disconnected', 'timeout');
+          scheduleGuestReconnect();
           return;
         }
         try { dc.send(JSON.stringify({ type: '__ping', t: Date.now() })); } catch {}
@@ -170,6 +189,7 @@ const GoP2P = (() => {
       dc = channel;
       dc.onopen = () => {
         if (connectTimer) { clearTimeout(connectTimer); connectTimer = null; }
+        if (guestReconnectTimer) { clearTimeout(guestReconnectTimer); guestReconnectTimer = null; }
         everConnected = true;
         guestReconnectAttempts = 0;
         openReported = true;
@@ -195,6 +215,7 @@ const GoP2P = (() => {
         if (!closed && openReported) {
           openReported = false;
           if (cb.onStatus) cb.onStatus('disconnected', 'closed');
+          scheduleGuestReconnect();
         }
       };
       dc.onerror = () => {};
@@ -220,6 +241,7 @@ const GoP2P = (() => {
             openReported = false;
             stopHeartbeat();
             if (cb.onStatus) cb.onStatus('disconnected', pc.connectionState);
+            scheduleGuestReconnect();
           }
         }
       };
@@ -349,7 +371,7 @@ const GoP2P = (() => {
         },
         () => {
           if (closed) return;
-          if (wsReconnectAttempts < 4 && !everConnected) {
+          if (wsReconnectAttempts < 4 && (!everConnected || role === 'host' || !openReported)) {
             wsReconnectAttempts++;
             wsReconnectTimer = setTimeout(connectSignal, 1500 * wsReconnectAttempts);
           }

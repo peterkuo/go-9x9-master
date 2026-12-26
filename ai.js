@@ -44,12 +44,17 @@ const GoAI = (() => {
       const ab = await res.arrayBuffer();
       Net.loadFromArrayBuffer(ab);
       return true;
-    })();
+    })().catch(err => {
+      loadPromise = null;
+      throw err;
+    });
 
     return loadPromise;
   }
 
   // Deterministic KataGo PUCT Neural MCTS (runs N neural net evaluations)
+  // Invariant: every node stores valueSum/scoreSum from the perspective of the player
+  // who JUST MOVED to reach that node (i.e. opponent of the side-to-move at that node).
   function runNeuralMCTS(state, numEvals, maxTimeMs = 950) {
     const t0 = Date.now();
     const rootOut = Net.evaluate(E, state);
@@ -58,8 +63,8 @@ const GoAI = (() => {
       move: PASS,
       parent: null,
       visits: 1,
-      valueSum: rootOut.winRate,
-      scoreSum: rootOut.scoreLead,
+      valueSum: 1 - rootOut.winRate,
+      scoreSum: -rootOut.scoreLead,
       prior: 1,
       children: []
     };
@@ -101,7 +106,9 @@ const GoAI = (() => {
       // Selection
       while (node.children && node.children.length > 0 && simState.status === 'playing') {
         const sqrtN = Math.sqrt(node.visits);
-        const fpu = node.visits > 0 ? Math.max(0.05, (node.valueSum / node.visits) - 0.18) : 0.4;
+        // node.valueSum/visits is from the opponent of simState.turn, so invert for current mover's FPU
+        const parentWinForMover = node.visits > 0 ? (1 - node.valueSum / node.visits) : 0.5;
+        const fpu = Math.max(0.05, parentWinForMover - 0.18);
         let best = null;
         let bestScore = -1e9;
         for (let i = 0; i < node.children.length; i++) {
@@ -216,7 +223,7 @@ const GoAI = (() => {
     if (!Net.isLoaded()) return Lite.evaluateMoves(state, topK, opts);
     const o = opts || {};
     const oppLevel = o.opponentLevel || 6;
-    const evals = o.timeMs >= 800 ? 16 : o.timeMs >= 400 ? 10 : 5;
+    const evals = o.timeMs >= 800 ? 18 : o.timeMs >= 400 ? 12 : 8;
     const { candidates } = runNeuralMCTS(state, evals, o.timeMs || 850);
     return candidates.slice(0, topK).map(c => ({
       idx: c.idx,
@@ -260,6 +267,15 @@ const GoAI = (() => {
     return dead;
   }
 
+  async function estimateDeadStonesAsync(state) {
+    try {
+      await ensureModelLoaded();
+    } catch {
+      // Fall back to lightweight dead-stone estimation if weights cannot be loaded
+    }
+    return estimateDeadStones(state);
+  }
+
   return {
     ensureModelLoaded,
     chooseMove,
@@ -267,6 +283,7 @@ const GoAI = (() => {
     evaluateMoves,
     evaluateMovesAsync,
     estimateDeadStones,
+    estimateDeadStonesAsync,
     adjustWinRateForOpponent: Lite.adjustWinRateForOpponent
   };
 })();
