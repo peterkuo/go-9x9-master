@@ -401,6 +401,8 @@ select, button, input, textarea {
   transition: background-color 140ms ease, transform 80ms ease;
 }
 .pill-btn:active, .small-btn:active { transform: translateY(1px); }
+.pill-btn[hidden] { display: none; }
+.pill-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
 .setup-actions {
   display: grid;

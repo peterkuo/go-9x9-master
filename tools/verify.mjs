@@ -159,3 +159,49 @@ test('archive builder refuses networked, unlicensed or unsupported storage copie
   assert.throws(() => fixedHTML(html, version, ''));
   assert.throws(() => fixedHTML(html + 'localStorage.clear()', version, license));
 });
+
+test('R106: classic games 100% legal and complete, honest engine claims across 18 locales, default Lv.2', () => {
+  const GoEngine = createRequire(import.meta.url)('../engine.js');
+  const GoClassics = createRequire(import.meta.url)('../classics.js');
+
+  // 1. All classics.js items must be 100% legal under GoEngine, and classic full games must reach endgame
+  for (const item of GoClassics.ITEMS) {
+    const st = GoClassics.buildInitialState(item, GoEngine);
+    for (let i = 0; i < item.moves.length; i++) {
+      const idx = GoEngine.parseCoord(item.moves[i]);
+      assert.notEqual(idx, null, `${item.id} move ${i} invalid coord ${item.moves[i]}`);
+      const res = GoEngine.applyMoveIdx(st, idx);
+      assert.equal(res.ok, true, `${item.id} move ${i} (${item.moves[i]}) illegal: ${res.reason}`);
+    }
+    if (item.category === 'classic') {
+      const isExcerpt = /精彩片段|Excerpt/i.test((item.title.en || '') + (item.title['zh-TW'] || ''));
+      assert.ok(isExcerpt || item.moves.length >= 45, `${item.id} classic game truncated at ${item.moves.length} moves`);
+    }
+  }
+
+  // 2. Honest engine wording (no Pure-JS residue or uncalibrated ELO/dan claims across 18 locales, HTML, README)
+  const html = read('index.html');
+  const readme = read('README.md');
+  assert.doesNotMatch(html, /pure-js/i);
+  assert.doesNotMatch(readme, /pure-js/i);
+  assert.match(readme, /No uncalibrated ELO/i);
+  for (const [lang, t] of Object.entries(messages)) {
+    for (const key of ['soloAiDesc', 'evalExplain', 'level1', 'level2', 'level3', 'level4', 'level5', 'level6']) {
+      assert.doesNotMatch(t[key], /pure-js|\d{3,4}\s*\+?\s*ELO/i, `${lang}.${key} has disallowed engine claim`);
+    }
+    assert.doesNotMatch(t.level5, /高段|有段|유단자/, `${lang}.level5 has uncalibrated dan claim`);
+    if (lang !== 'en') {
+      assert.notEqual(t.soloAiDesc, messages.en.soloAiDesc, `${lang}.soloAiDesc missing translation`);
+      assert.notEqual(t.evalExplain, messages.en.evalExplain, `${lang}.evalExplain missing translation`);
+      assert.notEqual(t.studyHint, messages.en.studyHint, `${lang}.studyHint missing translation`);
+      assert.notEqual(t.zoneC, messages.en.zoneC, `${lang}.zoneC missing translation`);
+    }
+  }
+
+  // 3. Default AI level is Lv.2 while persisting user preference
+  const appJs = read('app.js');
+  assert.match(appJs, /let aiLevel = 2;/);
+  assert.match(appJs, /safeGet\(LEVEL_KEY,\s*'2'\)/);
+  assert.match(appJs, /Number\(levelRaw\)\s*\|\|\s*2/);
+  assert.match(appJs, /studyHintBtn/);
+});

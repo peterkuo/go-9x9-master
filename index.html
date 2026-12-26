@@ -8,7 +8,7 @@
   <meta name="description" content="9×9 Go Master — an offline-ready 9×9 Weiqi/Baduk game powered by official KataGo v8 b6c96 neural network weights, calibrated Lv.1–Lv.6 AI, study &amp; tsumego library, SGF import/export, and online P2P rooms.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="9×9 Go Master">
-  <meta property="og:description" content="Offline-ready 9×9 Go powered by KataGo v8 b6c96 neural network (pure-JS, 1.96 MB FP16), study &amp; tsumego library, SGF, and P2P rooms.">
+  <meta property="og:description" content="Offline-ready 9×9 Go powered by KataGo v8 b6c96 neural network (1.96 MB FP16, 100% local in-browser), study &amp; tsumego library, SGF, and P2P rooms.">
   <title>9×9 Go Master</title>
   <!-- web:head -->
   <meta property="og:url" content="https://peterkuo.github.io/go-9x9-master/">
@@ -188,6 +188,7 @@
       </div>
       <div class="study-pills">
         <button id="studyGuessBtn" type="button" class="pill-btn" aria-pressed="false" data-text="studyGuessMode">Guess move</button>
+        <button id="studyHintBtn" type="button" class="pill-btn" hidden data-text="studyHint">💡 Hint</button>
         <button id="studyTakeoverBtn" type="button" class="pill-btn" data-text="studyTakeover">Play from here</button>
         <button id="studyShareBtn" type="button" class="pill-btn" data-text="studyShare">Share</button>
         <button id="studyListBtn" type="button" class="pill-btn" data-text="studyLibrary">Library</button>
@@ -274,7 +275,7 @@
     <div class="menu-stack">
       <button id="soloAiBtn" type="button" class="menu-item">
         <strong data-text="soloAiMode">Single-player vs AI</strong>
-        <span data-text="soloAiDesc">Challenge the KataGo b6c96 neural network 9×9 Grandmaster engine</span>
+        <span data-text="soloAiDesc">Lv.1–Lv.5 calibrated MCTS+RAVE; Lv.6 &amp; Evaluate run official KataGo v8 b6c96 neural network (strength varies with search budget &amp; device CPU)</span>
       </button>
       <button id="pvpModeBtn" type="button" class="menu-item">
         <strong data-text="pvpMode">Two-player match</strong>

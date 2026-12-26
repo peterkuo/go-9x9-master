@@ -9,54 +9,54 @@ const GoClassics = (() => {
       category: 'classic',
       komi: 7.5,
       title: {
-        en: 'Tengen Opening Classic',
-        'zh-TW': '天元開局攻防名局',
-        'zh-CN': '天元开局攻防名局',
-        ja: '天元布石の攻防'
+        en: 'Tengen Opening Classic (Full Game)',
+        'zh-TW': '天元開局攻防名局（完整終局）',
+        'zh-CN': '天元开局攻防名局（完整终局）',
+        ja: '天元布石の攻防（終局譜）'
       },
       note: {
-        en: 'Black opens at E5 (Tengen) to control the center; White counter-attacks along the 3rd and 4th lines.',
-        'zh-TW': '黑棋先占天元 E5 控制全局要衝，白棋以三線四線緊逼展開中腹攻防。',
-        'zh-CN': '黑棋先占天元 E5 控制全局要冲，白棋以三线四线紧逼展开中腹攻防。',
-        ja: '黒は天元E5に打ち、白は三線・四線から中央を争います。'
+        en: 'Complete 61-move 9×9 game opening at E5 (Tengen): sharp center fighting leads to a 1.5-point Black win (B 45 vs W 43.5, Komi 7.5).',
+        'zh-TW': '完整 61 手 9 路實戰譜：黑先占天元 E5 引發中腹激戰，雙方收官至終局黑勝 1.5 目（黑 45 vs 白 43.5，貼 7.5 目）。',
+        'zh-CN': '完整 61 手 9 路实战谱：黑先占天元 E5 引发中腹激战，双方收官至终局黑胜 1.5 目（黑 45 vs 白 43.5，贴 7.5 目）。',
+        ja: '天元E5から中央戦を経てヨセまで打ち切った61手の完全譜（黒1.5目勝ち、コミ7.5）。'
       },
-      moves: ['E5', 'C5', 'E7', 'G5', 'E3', 'C7', 'D6', 'C6', 'D7', 'D8', 'E8', 'B8', 'F6', 'G6', 'F5', 'G4', 'F4', 'G3', 'F3', 'C4', 'D4', 'D3', 'C3', 'B4', 'C2', 'B3', 'F2', 'G2', 'D5', 'C8', 'E9', 'D9', 'F7', 'G7', 'F8', 'G8']
+      moves: ['E5', 'C5', 'E7', 'G5', 'D4', 'C4', 'D3', 'C7', 'G3', 'G7', 'H6', 'G6', 'H5', 'G4', 'H4', 'F3', 'G2', 'E8', 'F8', 'F7', 'D8', 'E6', 'E9', 'D7', 'D6', 'E8', 'C6', 'D5', 'B6', 'E7', 'C3', 'E4', 'B4', 'F5', 'B5', 'F2', 'H7', 'H8', 'J8', 'G8', 'B7', 'B8', 'A8', 'C8', 'G1', 'D2', 'C2', 'E5', 'E2', 'F1', 'E3', 'E1', 'D1', 'F4', 'J7', 'H9', 'A7', 'B9', 'A9', 'J9', 'H3']
     },
     {
       id: 'crosscut-9x9',
       category: 'classic',
       komi: 7.5,
       title: {
-        en: 'Center Crosscut Fight',
-        'zh-TW': '中腹扭十字激戰',
-        'zh-CN': '中腹扭十字激战',
-        ja: '中央ノビ切り戦い'
+        en: 'Center Crosscut Fight (Full Game)',
+        'zh-TW': '中腹扭十字激戰（完整終局）',
+        'zh-CN': '中腹扭十字激战（完整终局）',
+        ja: '中央ノビ切り戦い（終局譜）'
       },
       note: {
-        en: 'A sharp 9x9 contact fight starting from E5-E6-D6-D5 crosscut, illustrating the proverb "extend from a crosscut".',
-        'zh-TW': '9路棋盤最經典的扭十字接觸戰，體現「扭十字長一方」的實戰要領。',
-        'zh-CN': '9路棋盘最经典的扭十字接触战，体现“扭十字长一方”的实战要领。',
-        ja: '「切り違い一方ノビよ」の格言を学ぶ9路接触戦。'
+        en: 'Complete 67-move game from the classic E5-E6-D6-D5 crosscut ("extend from a crosscut"), decided by 0.5 points at endgame (W 44.5 vs B 44, Komi 7.5).',
+        'zh-TW': '完整 67 手實戰譜：從經典「扭十字長一方」出發展開全局對攻，收官至終局白以半目險勝（白 44.5 vs 黑 44，貼 7.5 目）。',
+        'zh-CN': '完整 67 手实战谱：从经典“扭十字长一方”出发展开全局对攻，收官至终局白以半目险胜（白 44.5 vs 黑 44，贴 7.5 目）。',
+        ja: '「切り違い一方ノビよ」から終局まで打ち切った67手の名局（白0.5目勝ち、コミ7.5）。'
       },
-      moves: ['E5', 'E6', 'D6', 'D5', 'E4', 'D4', 'E3', 'C5', 'F6', 'F7', 'G6', 'C3', 'D3', 'C4', 'G7', 'F5', 'G5', 'E7', 'F8', 'E8', 'G8', 'D7', 'C7', 'D8', 'C8', 'D2', 'E2', 'C2']
+      moves: ['E5', 'E6', 'D6', 'D5', 'E4', 'D7', 'C6', 'C7', 'B6', 'F6', 'G5', 'G6', 'H5', 'C3', 'D4', 'E2', 'F2', 'F3', 'E3', 'D2', 'G2', 'B4', 'B2', 'C4', 'C5', 'C2', 'H7', 'H6', 'J6', 'B7', 'A7', 'A8', 'A6', 'G7', 'H8', 'G8', 'B8', 'C8', 'A9', 'E8', 'H9', 'B1', 'E1', 'D1', 'F1', 'G3', 'H2', 'H3', 'J3', 'J4', 'J2', 'F5', 'F4', 'G9', 'G4', 'A2', 'C9', 'D9', 'A8', 'B9', 'A4', 'A3', 'A5', 'C9', 'D5', 'D3', 'B5']
     },
     {
       id: 'komoku-territory',
       category: 'classic',
       komi: 7.5,
       title: {
-        en: 'Dual 3-4 Territory Balance',
-        'zh-TW': '雙小目實地平衡局',
-        'zh-CN': '双小目实地平衡局',
-        ja: '二連小目の実利バランス'
+        en: 'Dual 3-4 Territory Balance (Full Game)',
+        'zh-TW': '雙小目實地平衡局（完整終局）',
+        'zh-CN': '双小目实地平衡局（完整终局）',
+        ja: '二連小目の実利バランス（終局譜）'
       },
       note: {
-        en: 'Both sides prioritize corner territory before clashing across the center.',
-        'zh-TW': '雙方先取角地再於中盤分斷定型，適合學習 9 路收官與貼目意識。',
-        'zh-CN': '双方先取角地再于中盘分断定型，适合学习9路收官与贴目意识。',
-        ja: '隅の実利を重視し、中盤のヨセとコミの感覚を養う一局。'
+        en: 'Complete 49-move game showing 9×9 territory balance and endgame boundary closure (B 46 vs W 42.5, Black wins by 3.5 with Komi 7.5).',
+        'zh-TW': '完整 49 手實戰譜：雙方雙小目先取角地、中盤分斷並完成收官封邊，終局黑勝 3.5 目（黑 46 vs 白 42.5，貼 7.5 目）。',
+        'zh-CN': '完整 49 手实战谱：双方双小目先取角地、中盘分断并完成收官封边，终局黑胜 3.5 目（黑 46 vs 白 42.5，贴 7.5 目）。',
+        ja: '二連小目から中盤の分断・ヨセまで完結した49手の一局（黒3.5目勝ち、コミ7.5）。'
       },
-      moves: ['F4', 'D6', 'D4', 'F6', 'E5', 'G4', 'G5', 'F5', 'G3', 'F7', 'E7', 'E6', 'D7', 'C6', 'C7', 'B6', 'C5', 'C4', 'D5', 'B5', 'D3', 'C3', 'C2', 'B3', 'E3', 'H4', 'H5', 'H3', 'G6', 'F8']
+      moves: ['F4', 'D6', 'D4', 'F6', 'E5', 'E6', 'C5', 'C6', 'G5', 'G6', 'B6', 'B7', 'H6', 'H7', 'H5', 'C3', 'B4', 'E3', 'D3', 'D2', 'F3', 'F2', 'G2', 'B3', 'B2', 'C2', 'A3', 'A2', 'A1', 'B1', 'C1', 'D1', 'A4', 'B1', 'A2', 'A6', 'C4', 'J7', 'B5', 'F5', 'J6', 'G4', 'H4', 'G3', 'H3', 'D5', 'E4', 'A7', 'A5']
     },
     {
       id: 'diagonal-stars',

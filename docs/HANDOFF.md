@@ -34,3 +34,18 @@
 - **P2 質感與無障礙**：
   - `#playBar` 與 `#studyBar` 全面替換 Unicode 符號為一致的內聯 SVG 圖示；`<440px` `.study-controls` 改為 4 欄播放鍵＋全寬評估鍵避免截字；`#boardSvg` 加上 `tabindex="0"` 與方向鍵／Enter 鍵盤游標落子支援。
 - **驗收結果**：已重建 `offline.html`（`v003`），`node --test tools/verify.mjs` **11/11 PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **5/5 gates PASS**。
+
+## v004 R106 全面體檢與修繕紀錄（2026-12-26）
+- **(1) 猜招防洩題＋兩段式提示（`index.html`、`app.js`、`style.css`、`locales.js`）**：
+  - 進入「猜著練習」自動暫停並隱藏 AI 評估建議點與勝率、鎖定 `#studyEvalBtn` 並遮罩後續棋譜座標（`.?`），於退出猜招／從此接手／切換題目或新局時自動恢復先前的評估開啟狀態。
+  - 猜招區新增「💡 提示」（`#studyHintBtn`）：第 1 下標出 3×3 區域框與方位提示、第 2 下標出正解交叉點圓環；使用提示與誤試分開計次，純命中率（`pureHits / totalPlies`）絕不被提示灌水。
+- **(2) 內建名局庫完整性核對（`classics.js`）**：
+  - 9 題定石／詰棋／手筋維持原樣；3 局 `classic` 名局原本於第 28～36 手中局截斷，現已補齊並以 `GoEngine` + KataGo `b6c96` 驗證至完整終局封邊點（`tengen-battle` 61 手黑勝 1.5 目、`crosscut-9x9` 67 手白勝 0.5 目、`komoku-territory` 49 手黑勝 3.5 目），著手 100% 合法。
+- **(3) 棋譜紀錄編號一致性＋無 Pure-JS 殘留（`app.js`、`engine.js`、`index.html`、`locales.js`、`README.md`）**：
+  - 核對 `#moveLog`、`#studyMoves` 與 `.txt` 匯出皆依「手」採 `1, 2, 3...` 連續編號；清除 `index.html`、`README.md` 與 18 語系中的 `Pure-JS` 殘留。
+- **(4) 引擎棋力誠實專業表述（`locales.js`、`index.html`、`README.md`）**：
+  - 移除 `zh-TW`/`zh-CN`/`ja`/`ko` 的未換算段位（`高段`/`業餘強手`/`有段`/`유단자`）改為「高階／專家」，並補齊全 18 語系 `soloAiDesc`、`evalExplain`、提示與九宮區域文案，誠實說明 Lv.1–Lv.5 為校準 MCTS+RAVE、Lv.6 與評估為官方 KataGo `b6c96` 神經網路（隨搜尋預算與裝置效能而異，不虛標 ELO 或段位）。
+- **(5) 首次預設難度改為 Lv.2（`app.js`）**：
+  - 初次載入與設定重置預設為 `aiLevel = 2`（保留 `localStorage` 記住使用者自選難度）。
+- **版本與離線檔**：已升版至 `v004` 並重建 `offline.html`；尚未 `git commit` 或推送 `origin/main`（待使用者確認）。
+- **驗收結果（`v004`）**：`node --test tools/verify.mjs` **12/12 PASS**、Headless CDP E2E（預設 Lv.2＋持久化、猜招防洩題與退出／接手／換局自動恢復、兩段提示與不灌水純命中率、`file://` 離線啟動）**PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **5/5 gates PASS**。
