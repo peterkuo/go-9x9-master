@@ -2,6 +2,8 @@
   --bg: #f4f1e8;
   --surface: #fbf9f3;
   --surface-2: #ece7da;
+  --btn: #fbf9f3;
+  --btn-active: #e1dac8;
   --ink: #2c2a26;
   --muted: #5f5b53;
   --accent: #38574a;
@@ -9,12 +11,20 @@
   --danger: #9f352b;
   --line: #dad4c5;
   --border: var(--line);
+  --banner-bg: #edf3ef;
+  --banner-border: #b5c9be;
+  --error-bg: #fdf6f5;
+  --error-border: #c99a94;
   --board-bg: #e1bd7f;
   --board-border: #a98142;
   --board-line: #49381f;
   --top-gap: 12px;
   --radius: 12px;
   --tap-min: 44px;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -678,8 +688,8 @@ dialog::backdrop {
 .export-pair-card {
   padding: 10px;
   border-radius: 10px;
-  background: #edf3ef;
-  border: 1px solid #b5c9be;
+  background: var(--banner-bg);
+  border: 1px solid var(--banner-border);
   margin-bottom: 10px;
   display: flex;
   flex-direction: column;
@@ -707,8 +717,8 @@ dialog::backdrop {
   z-index: 9999;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid #c99a94;
-  background: #fdf6f5;
+  border: 1px solid var(--error-border);
+  background: var(--error-bg);
   color: var(--ink);
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
   display: flex;
@@ -765,13 +775,99 @@ dialog::backdrop {
   #language { min-width: 118px; }
 }
 
-@media (max-width: 440px) {
-  .topbar { gap: 6px; flex-wrap: nowrap; }
-  .title-group { gap: 4px 6px; }
+.board-wrap { position: relative; }
+body[data-bg-dark="1"] #boardSvg { filter: brightness(0.93) contrast(1.02); }
+.eval-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(245, 242, 234, 0.9);
+  pointer-events: none;
+  z-index: 3;
+}
+.eval-bar-fill {
+  height: 100%;
+  width: 50%;
+  background: #1d1e1c;
+  transition: width 0.25s ease;
+}
+.help-setting-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 8px 0 10px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.help-setting-stack > span { font-size: 0.9rem; font-weight: 600; }
+.bg-theme-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; }
+.bg-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bg-swatch {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  cursor: pointer;
+}
+.bg-swatch[aria-checked="true"] { outline: 2.5px solid var(--accent); outline-offset: 2px; }
+.bg-custom-label { display: inline-flex; align-items: center; }
+#bgColorPicker {
+  width: 38px;
+  height: 34px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.eval-basis-note { font-size: 0.8rem; color: var(--muted); }
+.help-footer-links { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 859px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    gap: 6px;
+    padding: calc(env(safe-area-inset-top, 0px) + 6px)
+             max(10px, env(safe-area-inset-right, 0px))
+             max(10px, env(safe-area-inset-bottom, 0px))
+             max(10px, env(safe-area-inset-left, 0px));
+  }
+  .topbar {
+    order: 1;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    max-height: 52px;
+    gap: 6px;
+  }
+  .title-group { flex-wrap: nowrap; gap: 5px; overflow: hidden; }
   #appTitle { font-size: 1.02rem; }
-  .version-line { font-size: 0.72rem; }
-  .top-controls { justify-content: flex-end; flex-shrink: 0; }
+  .version-line { display: none; }
+  .top-controls { justify-content: flex-end; flex-shrink: 0; gap: 5px; }
   #levelSelect { min-width: 0; max-width: 118px; padding: 0 6px; font-size: 0.8rem; }
+  .status-area { order: 2; flex: 0 0 auto; gap: 5px; }
+  .status-bar { padding: 5px 9px; min-height: 36px; gap: 4px; font-size: 0.84rem; }
+  .board-stage { order: 3; flex: 0 0 auto; width: 100%; }
+  .board-wrap { max-width: 100%; }
+  .move-log {
+    order: 4;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 140px;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  #playBar, #setupBar, #studyBar { order: 5; flex: 0 0 auto; margin-top: auto; }
+  #playBar button { min-height: 44px; max-height: 56px; }
   .move-slot-go button { padding: 6px 4px; font-size: 0.8rem; gap: 3px; }
   .end-slot-3 button { padding: 6px 4px; font-size: 0.82rem; gap: 4px; }
   .study-controls { grid-template-columns: repeat(4, minmax(0, 1fr)); }

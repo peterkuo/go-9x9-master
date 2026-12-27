@@ -43,6 +43,8 @@
     pvpDeclineBtn: $('pvpDeclineBtn'),
     moveLog: $('moveLog'),
     boardWrap: $('boardWrap'),
+    evalBar: $('evalBar'),
+    evalBarFill: $('evalBarFill'),
     boardSvg: $('boardSvg'),
     playBar: $('playBar'),
     undoBtn: $('undoBtn'),
@@ -219,7 +221,78 @@
     return Number.isFinite(n) && E.KOMI_OPTIONS.includes(n) ? n : E.DEFAULT_KOMI;
   }
 
+  let bgTheme = 'warm';
+  let bgCustom = '#f4f1e8';
+  const BG_PRESETS = {
+    warm: { bg: '#f4f1e8', surface: '#fbf9f3', surface2: '#ece7da', ink: '#2c2a26', muted: '#5f5b53', line: '#dad4c5', accent: '#38574a', accentInk: '#f7f5ee', danger: '#9f352b', dark: false },
+    parchment: { bg: '#dfd9cb', surface: '#e8e2d5', surface2: '#d5cebe', ink: '#27231e', muted: '#524b41', line: '#c4bba8', accent: '#355245', accentInk: '#ffffff', danger: '#9b2c23', dark: false },
+    sage: { bg: '#d3dfd4', surface: '#dfe9e0', surface2: '#c8d6c9', ink: '#1e2820', muted: '#465448', line: '#b4c6b6', accent: '#2c5540', accentInk: '#ffffff', danger: '#9b2c23', dark: false },
+    slate: { bg: '#d4dce3', surface: '#e0e7ed', surface2: '#c8d2dc', ink: '#1d252d', muted: '#47535f', line: '#b2beca', accent: '#2b4f6e', accentInk: '#ffffff', danger: '#9b2c23', dark: false },
+    walnut: { bg: '#231f1b', surface: '#2e2923', surface2: '#3a332b', ink: '#f3ece0', muted: '#c2b6a3', line: '#4d443a', accent: '#7da68d', accentInk: '#141c17', danger: '#e06c62', dark: true },
+    charcoal: { bg: '#161918', surface: '#202523', surface2: '#2a312e', ink: '#eef1ed', muted: '#b1bbb5', line: '#3b4440', accent: '#7bb396', accentInk: '#111814', danger: '#e06c62', dark: true }
+  };
+  function hexToRgb(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ''));
+    if (!m) return null;
+    const n = parseInt(m[1], 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function rgbToHex(r, g, b) {
+    const c = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return '#' + c(r) + c(g) + c(b);
+  }
+  function relLum([r, g, b]) {
+    const f = c => { const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  }
+  function deriveCustomPalette(hex) {
+    const rgb = hexToRgb(hex) || [244, 241, 232];
+    const dark = relLum(rgb) < 0.32;
+    const sh = d => rgbToHex(rgb[0] + d, rgb[1] + d, rgb[2] + d);
+    return {
+      bg: rgbToHex(...rgb),
+      surface: sh(dark ? 14 : 11),
+      surface2: sh(dark ? 26 : -14),
+      ink: dark ? '#f2f0eb' : '#1f1d1a',
+      muted: dark ? '#c2beb5' : '#4a4640',
+      line: sh(dark ? 44 : -32),
+      accent: dark ? '#7cb396' : '#2f5242',
+      accentInk: dark ? '#101814' : '#ffffff',
+      danger: dark ? '#e06c62' : '#9f352b',
+      dark
+    };
+  }
+  function applyBgTheme(key, customHex) {
+    const p = key === 'custom' ? deriveCustomPalette(customHex) : (BG_PRESETS[key] || BG_PRESETS.warm);
+    const rs = document.documentElement.style;
+    rs.setProperty('--bg', p.bg);
+    rs.setProperty('--surface', p.surface);
+    rs.setProperty('--surface-2', p.surface2);
+    rs.setProperty('--btn', p.surface);
+    rs.setProperty('--btn-active', p.surface2);
+    rs.setProperty('--ink', p.ink);
+    rs.setProperty('--muted', p.muted);
+    rs.setProperty('--line', p.line);
+    rs.setProperty('--border', p.line);
+    rs.setProperty('--accent', p.accent);
+    rs.setProperty('--accent-ink', p.accentInk);
+    rs.setProperty('--danger', p.danger);
+    rs.setProperty('--banner-bg', p.dark ? '#23342c' : '#edf3ef');
+    rs.setProperty('--banner-border', p.dark ? '#3f5f4f' : '#b5c9be');
+    rs.setProperty('--error-bg', p.dark ? '#3d2523' : '#fdf6f5');
+    rs.setProperty('--error-border', p.dark ? '#8a433d' : '#c99a94');
+    document.body.dataset.bgDark = p.dark ? '1' : '0';
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', p.bg);
+    for (const sw of document.querySelectorAll('.bg-swatch')) {
+      sw.setAttribute('aria-checked', sw.dataset.bgTheme === key ? 'true' : 'false');
+    }
+    const picker = $('bgColorPicker');
+    if (picker) picker.value = key === 'custom' && /^#[0-9a-f]{6}$/i.test(customHex || '') ? customHex : p.bg;
+  }
+
   function loadPrefs() {
+    const validBg = new Set(['warm', 'parchment', 'sage', 'slate', 'walnut', 'charcoal', 'custom']);
     let parsed = null;
     const raw = safeGet(PREFS_KEY, '');
     if (raw) {
@@ -240,7 +313,9 @@
       langPref: validLangPref(langVal) ? langVal : 'auto',
       aiLevel: Math.max(1, Math.min(6, Math.round(Number(levelRaw) || 2))),
       defaultKomi: validKomi(komiRaw),
-      evalStrength: validEvalStrength(evalRaw) ? evalRaw : 'deep'
+      evalStrength: validEvalStrength(evalRaw) ? evalRaw : 'deep',
+      bgTheme: parsed && validBg.has(parsed.bgTheme) ? parsed.bgTheme : 'warm',
+      bgCustom: parsed && typeof parsed.bgCustom === 'string' && /^#[0-9a-f]{6}$/i.test(parsed.bgCustom) ? parsed.bgCustom : '#f4f1e8'
     };
   }
 
@@ -250,7 +325,9 @@
       lang: langPref,
       level: aiLevel,
       komi: defaultKomi,
-      evalStrength
+      evalStrength,
+      bgTheme,
+      bgCustom
     };
     safeSet(PREFS_KEY, JSON.stringify(payload));
     safeSet(LANG_KEY, langPref);
@@ -271,7 +348,7 @@
   // Translation helper
   function t(key, vars) {
     const dict = messages[lang] || messages.en;
-    let s = dict[key] || messages.en[key] || key;
+    let s = dict[key] || (messages.en && messages.en[key]) || '';
     if (vars) {
       for (const [k, v] of Object.entries(vars)) {
         s = s.replaceAll('{' + k + '}', String(v));
@@ -954,7 +1031,17 @@
       el.statusText.textContent = state.turn === E.BLACK ? t('blackTurn') : t('whiteTurn');
     }
 
-    // Eval summary in statusMeta
+    // Eval summary in statusMeta & slim #evalBar
+    if (evalOn && canUseEval() && evalResults.length > 0 && state.status === 'playing' && !(mode === 'study' && studyGuessMode)) {
+      const blackWr = state.turn === E.BLACK ? evalResults[0].winRate : (1 - evalResults[0].winRate);
+      if (el.evalBar && el.evalBarFill) {
+        el.evalBar.hidden = false;
+        el.evalBarFill.style.width = Math.max(2, Math.min(98, Math.round(blackWr * 100))) + '%';
+      }
+    } else if (el.evalBar) {
+      el.evalBar.hidden = true;
+    }
+
     if (evalOn && canUseEval() && evalResults.length > 0 && state.status === 'playing') {
       const best = evalResults[0];
       const pct = Math.round(best.winRate * 100);
@@ -2036,7 +2123,26 @@
   aiLevel = prefs.aiLevel;
   defaultKomi = prefs.defaultKomi;
   evalStrength = prefs.evalStrength;
+  bgTheme = prefs.bgTheme || 'warm';
+  bgCustom = prefs.bgCustom || '#f4f1e8';
   el.evalStrengthSelect.value = evalStrength;
+  applyBgTheme(bgTheme, bgCustom);
+  for (const sw of document.querySelectorAll('.bg-swatch')) {
+    sw.addEventListener('click', () => {
+      bgTheme = sw.dataset.bgTheme;
+      savePrefs();
+      applyBgTheme(bgTheme, bgCustom);
+    });
+  }
+  const bgPicker = $('bgColorPicker');
+  if (bgPicker) {
+    bgPicker.addEventListener('input', () => {
+      bgTheme = 'custom';
+      bgCustom = bgPicker.value;
+      savePrefs();
+      applyBgTheme('custom', bgCustom);
+    });
+  }
 
   state = E.createState({ komi: defaultKomi });
 

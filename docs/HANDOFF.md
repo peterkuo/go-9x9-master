@@ -47,5 +47,12 @@
   - 移除 `zh-TW`/`zh-CN`/`ja`/`ko` 的未換算段位（`高段`/`業餘強手`/`有段`/`유단자`）改為「高階／專家」，並補齊全 18 語系 `soloAiDesc`、`evalExplain`、提示與九宮區域文案，誠實說明 Lv.1–Lv.5 為校準 MCTS+RAVE、Lv.6 與評估為官方 KataGo `b6c96` 神經網路（隨搜尋預算與裝置效能而異，不虛標 ELO 或段位）。
 - **(5) 首次預設難度改為 Lv.2（`app.js`）**：
   - 初次載入與設定重置預設為 `aiLevel = 2`（保留 `localStorage` 記住使用者自選難度）。
-- **版本與離線檔**：已升版至 `v004` 並重建 `offline.html`；尚未 `git commit` 或推送 `origin/main`（待使用者確認）。
+- **版本與離線檔**：已升版至 `v004` 並重建 `offline.html`。
+
+## v005 Wave 2 對齊紀錄（2026-12-27）
+- 補齊全域 `[hidden] { display: none !important; }`（R105）、`#helpDialog` 內精確 `https://peterkuo.github.io/webApps/` 回主頁連結（置於 `<!-- web:install -->` 外，R110；同步於 `tools/verify.mjs` 與 `tools/history.mjs` 精確白名單排除）、`t(key)` 安全 fallback（R095）。
+- 手機直向（`≤859px`）改採 5 層 Flex 直列：頂列單行 `≤52px`、狀態列緊貼棋盤、`.board-stage { flex: 0 0 auto; }`、`#moveLog` 移至棋盤下方（`flex: 1 1 auto`）、`#playBar` 貼底鎖 `44px–56px`；修復 `mobile-vertical-overlap`（原 `.topbar=70px` / gap=`70px`）。
+- 新增 **R163 護眼背景與功能區配色**（6 組校準預設色票＋自訂 `<input type="color">`，WCAG 亮度推導並持久化於 `go-9x9-master.prefs`），深色模式同步轉暗並微降棋盤亮度（`brightness(0.93)`）；補齊 18 語系翻譯。
+- 新增 `#evalBar` 細長勝率條（不擠移棋盤 `0px`）與 `?` 勝率依據說明；未改動 `ai.js` / `lite-ai.js` / `vendor/` / `engine.js` / `pvp.js`（KataGo `b6c96` 推論與校準完全保留）。
+- 驗收：`offline.html`（`v005`）已重建、`verify.mjs` **12/12 PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **8/8 gates PASS**。
 - **驗收結果（`v004`）**：`node --test tools/verify.mjs` **12/12 PASS**、Headless CDP E2E（預設 Lv.2＋持久化、猜招防洩題與退出／接手／換局自動恢復、兩段提示與不灌水純命中率、`file://` 離線啟動）**PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **5/5 gates PASS**。

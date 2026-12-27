@@ -98,6 +98,9 @@
 
     <section class="board-stage" aria-label="9x9 Go Board">
       <div id="boardWrap" class="board-wrap">
+        <div id="evalBar" class="eval-bar" hidden aria-hidden="true">
+          <div id="evalBarFill" class="eval-bar-fill"></div>
+        </div>
         <svg id="boardSvg" viewBox="0 0 460 460" tabindex="0" role="application" aria-label="9 by 9 Go board"></svg>
       </div>
     </section>
@@ -208,6 +211,23 @@
       <label for="language" data-text="languageLabel">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
+    <div class="help-setting-row help-setting-stack">
+      <span data-text="bgThemeLabel">Page background</span>
+      <div class="bg-theme-controls">
+        <div id="bgThemeSwatches" class="bg-swatches" role="radiogroup" aria-label="Page background">
+          <button type="button" class="bg-swatch" data-bg-theme="warm" style="background:#f4f1e8" aria-label="Warm ivory"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="parchment" style="background:#dfd9cb" aria-label="Parchment"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="sage" style="background:#d3dfd4" aria-label="Sage green"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="slate" style="background:#d4dce3" aria-label="Mist blue"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="walnut" style="background:#231f1b" aria-label="Study dark wood"></button>
+          <button type="button" class="bg-swatch" data-bg-theme="charcoal" style="background:#161918" aria-label="Midnight charcoal"></button>
+        </div>
+        <label class="bg-custom-label">
+          <input id="bgColorPicker" type="color" value="#f4f1e8" aria-label="Custom background color">
+        </label>
+      </div>
+    </div>
+    <p class="eval-basis-note" data-text="evalBasisNote"></p>
     <h3 data-text="rulesTitle">Rules &amp; Scoring</h3>
     <p data-text="rulesDesc1"></p>
     <p data-text="rulesDesc2"></p>
@@ -235,7 +255,10 @@
     <!-- /web:install -->
     <footer>
       <p data-text="author"></p>
-      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      <div class="help-footer-links">
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+        <a href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">Other apps</a>
+      </div>
     </footer>
   </dialog>
 
