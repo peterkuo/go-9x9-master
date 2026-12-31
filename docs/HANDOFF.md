@@ -56,3 +56,11 @@
 - 新增 `#evalBar` 細長勝率條（不擠移棋盤 `0px`）與 `?` 勝率依據說明；未改動 `ai.js` / `lite-ai.js` / `vendor/` / `engine.js` / `pvp.js`（KataGo `b6c96` 推論與校準完全保留）。
 - 驗收：`offline.html`（`v005`）已重建、`verify.mjs` **12/12 PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **8/8 gates PASS**。
 - **驗收結果（`v004`）**：`node --test tools/verify.mjs` **12/12 PASS**、Headless CDP E2E（預設 Lv.2＋持久化、猜招防洩題與退出／接手／換局自動恢復、兩段提示與不灌水純命中率、`file://` 離線啟動）**PASS**、`stability-lint` **0 error / 0 warn**、`stability-smoke` **5/5 gates PASS**。
+
+## 2026-12-29 · wave3 GO-9X9-MASTER-P2-001
+
+按原題修正操作區與顯示，保留原規則，逐項核對網頁與離線版。 Chrome 本機網頁與離線檔、專案測試 12 項通過，靜態檢查無新增錯誤或警告。v006 僅本機預覽，未提交、未發布。
+
+## T5 靜態回測 · v006
+
+已處理 moreapps-id-nonstandard。Chrome 網頁與離線版、專案測試 12 項及 strict 通過。沿用本機候選，未提交、未發布。
