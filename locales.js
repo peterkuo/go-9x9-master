@@ -382,7 +382,8 @@ const overrides = {
     installApple: '用 Safari 開啟後點「分享」→「加入主畫面」，開啟「打開為網頁 App」。',
     installAndroid: '用 Chrome 開啟後點選單 →「安裝應用程式」或「加到主畫面」。',
     otherApps: '查看 TaiOne 的其他應用程式 ↗',
-    author: '由 TaiOne 製作 · MIT 授權'
+    author: "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    feedback: "回報問題／建議／敲碗"
   },
   'zh-CN': {
     autoLang: '自动检测',
@@ -561,7 +562,8 @@ const overrides = {
     installApple: '在 Safari 中点“分享”→“添加到主屏幕”，开启“作为 Web App 打开”。',
     installAndroid: '在 Chrome 中点菜单 →“安装应用”或“添加到主屏幕”。',
     otherApps: '查看 TaiOne 的其他应用 ↗',
-    author: '由 TaiOne 制作 · MIT 许可'
+    author: "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    feedback: "反馈问题／建议／许愿"
   },
   ja: {
     autoLang: '自動検出', appTitle: '9路囲碁', help: 'ヘルプ', share: '共有',
@@ -572,7 +574,9 @@ const overrides = {
     updates: 'ホーム画面版は上の「更新を確認してインストール」を押した時のみ更新されます。',
     downloadHelp: 'このバージョンの単体オフライン HTML を保存します（Ctrl+S / ⌘S）。',
     fixedVersion: 'オフライン単体 HTML 版です。オンラインでも自動更新されません。',
-    otherApps: 'TaiOne の他のアプリを見る ↗'
+    otherApps: 'TaiOne の他のアプリを見る ↗',
+    author: "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    feedback: "不具合報告・ご提案・リクエスト"
   },
   ko: {
     autoLang: '자동 감지', appTitle: '9×9 바둑', help: '도움말', share: '공유',
@@ -583,7 +587,9 @@ const overrides = {
     updates: '설치된 앱은 위의 "업데이트 확인 및 설치"를 눌렀을 때만 업데이트됩니다.',
     downloadHelp: '현재 버전의 오프라인 단일 HTML 파일을 저장합니다 (Ctrl+S / ⌘S).',
     fixedVersion: '오프라인 단일 HTML 파일입니다. 온라인에서도 자동 업데이트되지 않습니다.',
-    otherApps: 'TaiOne의 다른 앱 보기 ↗'
+    otherApps: 'TaiOne의 다른 앱 보기 ↗',
+    author: "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    feedback: "문제 신고 / 제안 / 새 앱 요청"
   },
   es: {
     autoLang: 'Auto', appTitle: 'Go 9×9', help: 'Ayuda', share: 'Compartir',
@@ -592,7 +598,9 @@ const overrides = {
     updates: 'Las actualizaciones solo se instalan al pulsar "Buscar e instalar actualizaciones".',
     downloadHelp: 'Guarda una copia HTML sin conexión de esta versión (Ctrl+S / ⌘S).',
     fixedVersion: 'Copia HTML independiente sin conexión. Fija en esta versión.',
-    otherApps: 'Ver más apps de TaiOne ↗'
+    otherApps: 'Ver más apps de TaiOne ↗',
+    author: "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    feedback: "Reportar problema / sugerencia / idea"
   },
   pt: {
     autoLang: 'Auto', appTitle: 'Go 9×9', help: 'Ajuda', share: 'Compartilhar',
@@ -601,7 +609,9 @@ const overrides = {
     updates: 'As atualizações só são instaladas ao tocar em "Verificar e instalar atualizações".',
     downloadHelp: 'Salva uma cópia HTML offline desta versão (Ctrl+S / ⌘S).',
     fixedVersion: 'Cópia HTML offline independente. Fixa nesta versão.',
-    otherApps: 'Ver mais apps de TaiOne ↗'
+    otherApps: 'Ver mais apps de TaiOne ↗',
+    author: "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    feedback: "Relatar problema / sugestão / ideia"
   },
   fr: {
     autoLang: 'Auto', appTitle: 'Go 9×9', help: 'Aide', share: 'Partager',
@@ -610,7 +620,9 @@ const overrides = {
     updates: 'Les mises à jour ne s’installent qu’en cliquant sur « Vérifier et installer les mises à jour ».',
     downloadHelp: 'Enregistre une copie HTML hors ligne autonome (Ctrl+S / ⌘S).',
     fixedVersion: 'Copie HTML autonome hors ligne. Figée à cette version.',
-    otherApps: 'Voir d’autres applis de TaiOne ↗'
+    otherApps: 'Voir d’autres applis de TaiOne ↗',
+    author: "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    feedback: "Signaler un bug / suggestion / idée"
   },
   de: {
     autoLang: 'Auto', appTitle: '9×9 Go', help: 'Hilfe', share: 'Teilen',
@@ -619,7 +631,9 @@ const overrides = {
     updates: 'Updates werden nur über „Nach Updates suchen und installieren“ installiert.',
     downloadHelp: 'Speichert eine eigenständige Offline-HTML-Kopie dieser Version (Ctrl+S / ⌘S).',
     fixedVersion: 'Eigenständige Offline-HTML-Datei. Fest auf dieser Version.',
-    otherApps: 'Weitere Apps von TaiOne ansehen ↗'
+    otherApps: 'Weitere Apps von TaiOne ansehen ↗',
+    author: "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    feedback: "Problem melden / Vorschlag / Wunsch"
   },
   it: {
     autoLang: 'Auto', appTitle: 'Go 9×9', help: 'Aiuto', share: 'Condividi',
@@ -628,7 +642,9 @@ const overrides = {
     updates: 'Gli aggiornamenti vengono installati solo premendo "Controlla e installa aggiornamenti".',
     downloadHelp: 'Salva una copia HTML offline autonoma di questa versione (Ctrl+S / ⌘S).',
     fixedVersion: 'Copia HTML offline autonoma. Fissa a questa versione.',
-    otherApps: 'Vedi altre app di TaiOne ↗'
+    otherApps: 'Vedi altre app di TaiOne ↗',
+    author: "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    feedback: "Segnala problema / suggerimento / idea"
   },
   ru: {
     autoLang: 'Авто', appTitle: 'Го 9×9', help: 'Справка', share: 'Поделиться',
@@ -637,7 +653,9 @@ const overrides = {
     updates: 'Обновления устанавливаются только по кнопке «Проверить и установить обновления».',
     downloadHelp: 'Сохраняет автономную офлайн-копию HTML этой версии (Ctrl+S / ⌘S).',
     fixedVersion: 'Автономный офлайн-файл HTML. Зафиксирован на этой версии.',
-    otherApps: 'Другие приложения TaiOne ↗'
+    otherApps: 'Другие приложения TaiOne ↗',
+    author: "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    feedback: "Сообщить о проблеме / идея / пожелание"
   },
   tr: {
     autoLang: 'Otomatik', appTitle: '9×9 Go', help: 'Yardım', share: 'Paylaş',
@@ -646,7 +664,9 @@ const overrides = {
     updates: 'Güncellemeler yalnızca "Güncellemeleri kontrol et ve yükle" düğmesine basıldığında yüklenir.',
     downloadHelp: 'Bu sürümün çevrimdışı tek dosya HTML kopyasını kaydeder (Ctrl+S / ⌘S).',
     fixedVersion: 'Çevrimdışı tek dosya HTML kopyası. Bu sürümde sabittir.',
-    otherApps: 'TaiOne uygulamalarını gör ↗'
+    otherApps: 'TaiOne uygulamalarını gör ↗',
+    author: "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    feedback: "Sorun bildir / öneri / yeni uygulama isteği"
   },
   ar: {
     autoLang: 'تلقائي', appTitle: 'غو 9×9', help: 'مساعدة', share: 'مشاركة',
@@ -655,7 +675,9 @@ const overrides = {
     updates: 'يتم تثبيت التحديثات فقط عند الضغط على "التحقق من التحديثات والتثبيت".',
     downloadHelp: 'يحفظ نسخة HTML مستقلة تعمل دون إنترنت (Ctrl+S / ⌘S).',
     fixedVersion: 'نسخة HTML مستقلة دون إنترنت. ثابتة عند هذا الإصدار.',
-    otherApps: 'عرض تطبيقات TaiOne الأخرى ↗'
+    otherApps: 'عرض تطبيقات TaiOne الأخرى ↗',
+    author: "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    feedback: "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   hi: {
     autoLang: 'स्वतः', appTitle: '9×9 गो', help: 'सहायता', share: 'साझा करें',
@@ -664,7 +686,9 @@ const overrides = {
     updates: 'अपडेट केवल ऊपर "अपडेट जांचें और इंस्टॉल करें" दबाने पर ही इंस्टॉल होते हैं।',
     downloadHelp: 'इस संस्करण की ऑफ़लाइन HTML प्रति सहेजता है (Ctrl+S / ⌘S)।',
     fixedVersion: 'यह ऑफ़लाइन एकल-फ़ाइल HTML संस्करण है।',
-    otherApps: 'TaiOne के अन्य ऐप देखें ↗'
+    otherApps: 'TaiOne के अन्य ऐप देखें ↗',
+    author: "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    feedback: "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   bn: {
     autoLang: 'স্বয়ংক্রিয়', appTitle: '৯×৯ গো', help: 'সাহায্য', share: 'শেয়ার',
@@ -673,7 +697,9 @@ const overrides = {
     updates: 'আপডেট শুধুমাত্র "আপডেট পরীক্ষা ও ইনস্টল করুন" বোতামে ক্লিক করলেই ইনস্টল হয়।',
     downloadHelp: 'এই সংস্করণের একটি অফলাইন HTML কপি সংরক্ষণ করে (Ctrl+S / ⌘S)।',
     fixedVersion: 'এটি একটি অফলাইন একক-ফাইল HTML সংস্করণ।',
-    otherApps: 'TaiOne-এর আরও অ্যাপ দেখুন ↗'
+    otherApps: 'TaiOne-এর আরও অ্যাপ দেখুন ↗',
+    author: "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    feedback: "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   id: {
     autoLang: 'Otomatis', appTitle: 'Go 9×9', help: 'Bantuan', share: 'Bagikan',
@@ -682,7 +708,9 @@ const overrides = {
     updates: 'Pembaruan hanya dipasang saat Anda menekan "Periksa dan pasang pembaruan".',
     downloadHelp: 'Menyimpan salinan HTML luring mandiri versi ini (Ctrl+S / ⌘S).',
     fixedVersion: 'Salinan HTML luring mandiri. Tetap pada versi ini.',
-    otherApps: 'Lihat aplikasi TaiOne lainnya ↗'
+    otherApps: 'Lihat aplikasi TaiOne lainnya ↗',
+    author: "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    feedback: "Laporkan masalah / saran / ide aplikasi"
   },
   vi: {
     autoLang: 'Tự động', appTitle: 'Cờ Vây 9×9', help: 'Trợ giúp', share: 'Chia sẻ',
@@ -691,7 +719,9 @@ const overrides = {
     updates: 'Bản cập nhật chỉ được cài đặt khi bạn nhấn "Kiểm tra và cài đặt cập nhật".',
     downloadHelp: 'Lưu bản sao HTML ngoại tuyến độc lập của phiên bản này (Ctrl+S / ⌘S).',
     fixedVersion: 'Bản sao HTML ngoại tuyến độc lập. Cố định ở phiên bản này.',
-    otherApps: 'Xem thêm ứng dụng của TaiOne ↗'
+    otherApps: 'Xem thêm ứng dụng của TaiOne ↗',
+    author: "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    feedback: "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   th: {
     autoLang: 'อัตโนมัติ', appTitle: 'โกะ 9×9', help: 'ช่วยเหลือ', share: 'แชร์',
@@ -700,7 +730,9 @@ const overrides = {
     updates: 'การอัปเดตจะติดตั้งเมื่อคุณกด "ตรวจสอบและติดตั้งอัปเดต" เท่านั้น',
     downloadHelp: 'บันทึกไฟล์ HTML ออฟไลน์แบบเดี่ยวของเวอร์ชันนี้ (Ctrl+S / ⌘S)',
     fixedVersion: 'ไฟล์ HTML ออฟไลน์แบบเดี่ยว คงที่ตามเวอร์ชันนี้',
-    otherApps: 'ดูแอปอื่นของ TaiOne ↗'
+    otherApps: 'ดูแอปอื่นของ TaiOne ↗',
+    author: "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    feedback: "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
@@ -903,10 +935,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "View more apps by TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     "bgThemeLabel": "Page background",
     "bgThemeCustom": "Custom background color",
-    "evalBasisNote": "Against Lv.1–5, win rate reflects expected score vs that AI level. Against Lv.6, 2P, or Study it shows objective search evaluation."
+    "evalBasisNote": "Against Lv.1–5, win rate reflects expected score vs that AI level. Against Lv.6, 2P, or Study it shows objective search evaluation.",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "autoLang": "自動偵測",
@@ -1106,10 +1139,11 @@ const messages = {
     "installApple": "用 Safari 開啟後點「分享」→「加入主畫面」，開啟「打開為網頁 App」。",
     "installAndroid": "用 Chrome 開啟後點選單 →「安裝應用程式」或「加到主畫面」。",
     "otherApps": "查看 TaiOne 的其他應用程式 ↗",
-    "author": "由 TaiOne 製作 · MIT 授權",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
     "bgThemeLabel": "頁面與功能區護眼配色",
     "bgThemeCustom": "自訂背景顏色",
-    "evalBasisNote": "對 Lv.1–5 時勝率會依對手難度換算預期勝率；對 Lv.6、雙人或打譜則顯示客觀引擎評估。"
+    "evalBasisNote": "對 Lv.1–5 時勝率會依對手難度換算預期勝率；對 Lv.6、雙人或打譜則顯示客觀引擎評估。",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "autoLang": "自动检测",
@@ -1309,10 +1343,11 @@ const messages = {
     "installApple": "在 Safari 中点“分享”→“添加到主屏幕”，开启“作为 Web App 打开”。",
     "installAndroid": "在 Chrome 中点菜单 →“安装应用”或“添加到主屏幕”。",
     "otherApps": "查看 TaiOne 的其他应用 ↗",
-    "author": "由 TaiOne 制作 · MIT 许可",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
     "bgThemeLabel": "页面与功能区护眼配色",
     "bgThemeCustom": "自定义背景颜色",
-    "evalBasisNote": "对 Lv.1–5 时胜率会依对手难度换算预期胜率；对 Lv.6、双人或打谱则显示客观引擎评估。"
+    "evalBasisNote": "对 Lv.1–5 时胜率会依对手难度换算预期胜率；对 Lv.6、双人或打谱则显示客观引擎评估。",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "autoLang": "自動検出",
@@ -1512,10 +1547,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "TaiOne の他のアプリを見る ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
     "bgThemeLabel": "背景とパネル配色",
     "bgThemeCustom": "カスタム背景色",
-    "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。"
+    "evalBasisNote": "Lv.1–5では相手レベルに応じた予想勝率、Lv.6・対人・棋譜では客観評価を表示します。",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "autoLang": "자동 감지",
@@ -1715,10 +1751,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "TaiOne의 다른 앱 보기 ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
     "bgThemeLabel": "배경 및 패널 색상",
     "bgThemeCustom": "사용자 지정 배경색",
-    "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다."
+    "evalBasisNote": "Lv.1–5에서는 상대 수준을 반영한 예상 승률을, Lv.6·2인·연구에서는 객관적 평가를 표시합니다.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "autoLang": "Auto",
@@ -1918,10 +1955,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Ver más apps de TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
     "bgThemeLabel": "Fondo de página",
     "bgThemeCustom": "Color de fondo personalizado",
-    "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva."
+    "evalBasisNote": "Contra Nv.1–5 refleja el nivel del rival; en Nv.6, 2J o Estudio muestra evaluación objetiva.",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "autoLang": "Auto",
@@ -2121,10 +2159,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Ver mais apps de TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
     "bgThemeLabel": "Fundo da página",
     "bgThemeCustom": "Cor de fundo personalizada",
-    "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva."
+    "evalBasisNote": "Contra Nv.1–5 reflete o nível do oponente; em Nv.6, 2J ou Estudo exibe avaliação objetiva.",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "autoLang": "Auto",
@@ -2324,10 +2363,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Voir d’autres applis de TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
     "bgThemeLabel": "Arrière-plan de la page",
     "bgThemeCustom": "Couleur de fond personnalisée",
-    "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective."
+    "evalBasisNote": "Contre Niv.1–5 reflète la force de l’IA ; contre Niv.6, 2J ou Étude affiche une évaluation objective.",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "autoLang": "Auto",
@@ -2527,10 +2567,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Weitere Apps von TaiOne ansehen ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
     "bgThemeLabel": "Seitenhintergrund",
     "bgThemeCustom": "Eigene Hintergrundfarbe",
-    "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung."
+    "evalBasisNote": "Gegen St.1–5 spiegelt die Rate die Gegnerstärke; sonst objektive Engine-Bewertung.",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "autoLang": "Auto",
@@ -2730,10 +2771,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Vedi altre app di TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
     "bgThemeLabel": "Sfondo pagina",
     "bgThemeCustom": "Colore di sfondo personalizzato",
-    "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva."
+    "evalBasisNote": "Contro Lv.1–5 riflette la forza avversaria; contro Lv.6, 2G o Studio mostra valutazione oggettiva.",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "autoLang": "Авто",
@@ -2933,10 +2975,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Другие приложения TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
     "bgThemeLabel": "Фон страницы",
     "bgThemeCustom": "Свой цвет фона",
-    "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка."
+    "evalBasisNote": "Против Ур.1–5 учитывает силу соперника; иначе объективный расчёт движка.",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "autoLang": "Otomatik",
@@ -3136,10 +3179,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "TaiOne uygulamalarını gör ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
     "bgThemeLabel": "Sayfa arka planı",
     "bgThemeCustom": "Özel arka plan rengi",
-    "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir."
+    "evalBasisNote": "Sv.1–5’e karşı rakip gücünü yansıtır; Sv.6, 2K veya Çalışma’da nesnel değerlendirmedir.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "autoLang": "تلقائي",
@@ -3339,10 +3383,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "عرض تطبيقات TaiOne الأخرى ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
     "bgThemeLabel": "خلفية الصفحة",
     "bgThemeCustom": "لون خلفية مخصص",
-    "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية."
+    "evalBasisNote": "ضد المستوى 1–5 تعكس النسبة قوة الخصم؛ وفي المستوى 6 أو اللعب الثنائي أو الدراسة تكون موضوعية.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "autoLang": "स्वतः",
@@ -3542,10 +3587,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "TaiOne के अन्य ऐप देखें ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
     "bgThemeLabel": "पृष्ठभूमि रंग",
     "bgThemeCustom": "कस्टम पृष्ठभूमि रंग",
-    "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।"
+    "evalBasisNote": "Lv.1–5 में प्रतिद्वंद्वी स्तर के अनुसार जीत की संभावना; Lv.6, 2P या अभ्यास में निष्पक्ष मूल्यांकन।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "autoLang": "স্বয়ংক্রিয়",
@@ -3745,10 +3791,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "TaiOne-এর আরও অ্যাপ দেখুন ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
     "bgThemeLabel": "পৃষ্ঠার পটভূমি",
     "bgThemeCustom": "কাস্টম পটভূমির রঙ",
-    "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।"
+    "evalBasisNote": "Lv.1–5-এ প্রতিপক্ষের শক্তি ধরা হয়; Lv.6, 2P বা স্টাডিতে নিরপেক্ষ মূল্যায়ন।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "autoLang": "Otomatis",
@@ -3948,10 +3995,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Lihat aplikasi TaiOne lainnya ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
     "bgThemeLabel": "Latar halaman",
     "bgThemeCustom": "Warna latar kustom",
-    "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif."
+    "evalBasisNote": "Melawan Lv.1–5 mencerminkan kekuatan lawan; pada Lv.6, 2P, atau Studi menampilkan evaluasi objektif.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "autoLang": "Tự động",
@@ -4151,10 +4199,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "Xem thêm ứng dụng của TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
     "bgThemeLabel": "Màu nền trang",
     "bgThemeCustom": "Màu nền tùy chỉnh",
-    "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan."
+    "evalBasisNote": "Đấu Lv.1–5 phản ánh sức đối thủ; đấu Lv.6, 2 người hoặc Học là đánh giá khách quan.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "autoLang": "อัตโนมัติ",
@@ -4354,10 +4403,11 @@ const messages = {
     "installApple": "In Safari, tap Share → Add to Home Screen with \"Open as Web App\" enabled.",
     "installAndroid": "In Chrome, tap Menu → Install app / Add to Home Screen.",
     "otherApps": "ดูแอปอื่นของ TaiOne ↗",
-    "author": "Made by TaiOne · MIT License",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
     "bgThemeLabel": "สีพื้นหลังหน้า",
     "bgThemeCustom": "สีพื้นหลังกำหนดเอง",
-    "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง"
+    "evalBasisNote": "เมื่อเจอ Lv.1–5 จะสะท้อนระดับคู่แข่ง ส่วน Lv.6, 2 คน หรือศึกษาจะเป็นการประเมินแบบเป็นกลาง",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 
@@ -4365,7 +4415,9 @@ const masterOverrides = {
   "en": {
     "appTitle": "9×9 Go Master",
     "level6": "Lv.6 Grandmaster",
-    "soloAiDesc": "Lv.1–Lv.5 calibrated MCTS+RAVE; Lv.6 runs official KataGo b6c96 neural network (depends on search budget & CPU)"
+    "soloAiDesc": "Lv.1–Lv.5 calibrated MCTS+RAVE; Lv.6 runs official KataGo b6c96 neural network (depends on search budget & CPU)",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish"
   },
   "zh-TW": {
     "appTitle": "9×9 圍棋大師",
@@ -4394,7 +4446,9 @@ const masterOverrides = {
     "zoneR": "右邊",
     "zoneLL": "左下角",
     "zoneLo": "下邊",
-    "zoneLR": "右下角"
+    "zoneLR": "右下角",
+    "author": "TaiOne，諧音「臺灣」。希望你喜歡這些小工具，也因此多喜歡臺灣一點。",
+    "feedback": "回報問題／建議／敲碗"
   },
   "zh-CN": {
     "appTitle": "9×9 围棋大师",
@@ -4423,7 +4477,9 @@ const masterOverrides = {
     "zoneR": "右边",
     "zoneLL": "左下角",
     "zoneLo": "下边",
-    "zoneLR": "右下角"
+    "zoneLR": "右下角",
+    "author": "TaiOne，谐音“台湾”。希望你喜欢这些小工具，也因此多喜欢台湾一点。",
+    "feedback": "反馈问题／建议／许愿"
   },
   "ja": {
     "appTitle": "9路囲碁マスター",
@@ -4457,7 +4513,9 @@ const masterOverrides = {
     "errBannerText": "予期しないエラーが発生しました。設定をリセットするか再読み込みしてください。",
     "errResetBtn": "設定をリセット",
     "errReloadBtn": "再読み込み",
-    "errDismiss": "閉じる"
+    "errDismiss": "閉じる",
+    "author": "TaiOne は「台湾」と響きが似ています。この小さなツールを気に入って、台湾のことも少し好きになってくれたらうれしいです。",
+    "feedback": "不具合報告・ご提案・リクエスト"
   },
   "ko": {
     "appTitle": "9×9 바둑 마스터",
@@ -4486,7 +4544,9 @@ const masterOverrides = {
     "errBannerText": "예기치 않은 오류가 발생했습니다. 설정을 초기화하거나 새로고침하세요.",
     "errResetBtn": "설정 초기화",
     "errReloadBtn": "새로고침",
-    "errDismiss": "닫기"
+    "errDismiss": "닫기",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청"
   },
   "es": {
     "appTitle": "Maestro de Go 9×9",
@@ -4514,7 +4574,9 @@ const masterOverrides = {
     "errBannerText": "Ocurrió un error inesperado. Puedes restablecer los ajustes o recargar.",
     "errResetBtn": "Restablecer ajustes",
     "errReloadBtn": "Recargar",
-    "errDismiss": "Cerrar"
+    "errDismiss": "Cerrar",
+    "author": "TaiOne suena a Taiwán. Si te gustan estas pequeñas herramientas, espero que también le tomes un poco más de cariño a Taiwán.",
+    "feedback": "Reportar problema / sugerencia / idea"
   },
   "pt": {
     "appTitle": "Mestre de Go 9×9",
@@ -4542,7 +4604,9 @@ const masterOverrides = {
     "errBannerText": "Ocorreu um erro inesperado. Você pode redefinir as configurações ou recarregar.",
     "errResetBtn": "Redefinir",
     "errReloadBtn": "Recarregar",
-    "errDismiss": "Fechar"
+    "errDismiss": "Fechar",
+    "author": "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
+    "feedback": "Relatar problema / sugestão / ideia"
   },
   "fr": {
     "appTitle": "Maître de Go 9×9",
@@ -4570,7 +4634,9 @@ const masterOverrides = {
     "errBannerText": "Une erreur inattendue s'est produite. Réinitialisez ou rechargez la page.",
     "errResetBtn": "Réinitialiser",
     "errReloadBtn": "Recharger",
-    "errDismiss": "Fermer"
+    "errDismiss": "Fermer",
+    "author": "TaiOne se prononce presque comme Taïwan. Si ces petits outils vous plaisent, j’espère qu’ils vous feront aimer Taïwan un peu plus.",
+    "feedback": "Signaler un bug / suggestion / idée"
   },
   "de": {
     "appTitle": "9×9 Go-Meister",
@@ -4598,7 +4664,9 @@ const masterOverrides = {
     "errBannerText": "Ein unerwarteter Fehler ist aufgetreten. Einstellungen zurücksetzen oder neu laden.",
     "errResetBtn": "Zurücksetzen",
     "errReloadBtn": "Neu laden",
-    "errDismiss": "Schließen"
+    "errDismiss": "Schließen",
+    "author": "TaiOne klingt wie Taiwan. Wenn dir diese kleinen Helfer gefallen, hoffe ich, dass dir auch Taiwan ein wenig mehr ans Herz wächst.",
+    "feedback": "Problem melden / Vorschlag / Wunsch"
   },
   "it": {
     "appTitle": "Maestro di Go 9×9",
@@ -4626,7 +4694,9 @@ const masterOverrides = {
     "errBannerText": "Si è verificato un errore imprevisto. Reimposta le impostazioni o ricarica.",
     "errResetBtn": "Reimposta",
     "errReloadBtn": "Ricarica",
-    "errDismiss": "Chiudi"
+    "errDismiss": "Chiudi",
+    "author": "TaiOne suona come Taiwan. Se questi piccoli strumenti ti piacciono, spero che ti facciano amare un po’ di più anche Taiwan.",
+    "feedback": "Segnala problema / suggerimento / idea"
   },
   "ru": {
     "appTitle": "Мастер Го 9×9",
@@ -4654,7 +4724,9 @@ const masterOverrides = {
     "errBannerText": "Произошла непредвиденная ошибка. Сбросьте настройки или перезагрузите страницу.",
     "errResetBtn": "Сбросить настройки",
     "errReloadBtn": "Перезагрузить",
-    "errDismiss": "Закрыть"
+    "errDismiss": "Закрыть",
+    "author": "TaiOne созвучно слову «Тайвань». Надеюсь, если вам понравятся эти маленькие инструменты, Тайвань тоже станет вам чуточку ближе.",
+    "feedback": "Сообщить о проблеме / идея / пожелание"
   },
   "tr": {
     "appTitle": "9×9 Go Ustası",
@@ -4682,7 +4754,9 @@ const masterOverrides = {
     "errBannerText": "Beklenmeyen bir hata oluştu. Ayarları sıfırlayabilir veya yeniden yükleyebilirsiniz.",
     "errResetBtn": "Ayarları sıfırla",
     "errReloadBtn": "Yeniden yükle",
-    "errDismiss": "Kapat"
+    "errDismiss": "Kapat",
+    "author": "TaiOne, Tayvan gibi okunuyor. Umarım bu küçük araçları beğenir ve Tayvan’ı da biraz daha seversiniz.",
+    "feedback": "Sorun bildir / öneri / yeni uygulama isteği"
   },
   "ar": {
     "appTitle": "أستاذ غو 9×9",
@@ -4710,7 +4784,9 @@ const masterOverrides = {
     "errBannerText": "حدث خطأ غير متوقع. يمكنك إعادة ضبط الإعدادات أو إعادة التحميل.",
     "errResetBtn": "إعادة ضبط الإعدادات",
     "errReloadBtn": "إعادة التحميل",
-    "errDismiss": "إغلاق"
+    "errDismiss": "إغلاق",
+    "author": "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    "feedback": "الإبلاغ عن مشكلة / اقتراح / أمنية"
   },
   "hi": {
     "appTitle": "9×9 गो मास्टर",
@@ -4738,7 +4814,9 @@ const masterOverrides = {
     "errBannerText": "एक अप्रत्याशित त्रुटि हुई। आप सेटिंग रीसेट कर सकते हैं या पुनः लोड करें।",
     "errResetBtn": "सेटिंग रीसेट करें",
     "errReloadBtn": "पुनः लोड करें",
-    "errDismiss": "बंद करें"
+    "errDismiss": "बंद करें",
+    "author": "TaiOne सुनने में ताइवान जैसा लगता है। उम्मीद है कि अगर आपको ये छोटे-छोटे टूल पसंद आएँ, तो ताइवान भी थोड़ा और प्यारा लगेगा।",
+    "feedback": "समस्या रिपोर्ट / सुझाव / नए ऐप का अनुरोध"
   },
   "bn": {
     "appTitle": "৯×৯ গো মাস্টার",
@@ -4766,7 +4844,9 @@ const masterOverrides = {
     "errBannerText": "একটি অপ্রত্যাশিত ত্রুটি ঘটেছে। সেটিংস রিসেট করুন বা পুনরায় লোড করুন।",
     "errResetBtn": "সেটিংস রিসেট",
     "errReloadBtn": "পুনরায় লোড",
-    "errDismiss": "বন্ধ করুন"
+    "errDismiss": "বন্ধ করুন",
+    "author": "TaiOne নামটি শুনতে তাইওয়ানের মতো। আশা করি এই ছোট ছোট টুলগুলো আপনার ভালো লাগলে তাইওয়ানকেও আরেকটু বেশি ভালো লাগবে।",
+    "feedback": "সমস্যা জানান / পরামর্শ / নতুন অ্যাপের অনুরোধ"
   },
   "id": {
     "appTitle": "Master Go 9×9",
@@ -4794,7 +4874,9 @@ const masterOverrides = {
     "errBannerText": "Terjadi kesalahan tak terduga. Atur ulang pengaturan atau muat ulang halaman.",
     "errResetBtn": "Atur ulang",
     "errReloadBtn": "Muat ulang",
-    "errDismiss": "Tutup"
+    "errDismiss": "Tutup",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "feedback": "Laporkan masalah / saran / ide aplikasi"
   },
   "vi": {
     "appTitle": "Đại kiện tướng Cờ Vây 9×9",
@@ -4822,7 +4904,9 @@ const masterOverrides = {
     "errBannerText": "Đã xảy ra lỗi không mong muốn. Bạn có thể đặt lại cài đặt hoặc tải lại.",
     "errResetBtn": "Đặt lại cài đặt",
     "errReloadBtn": "Tải lại",
-    "errDismiss": "Đóng"
+    "errDismiss": "Đóng",
+    "author": "TaiOne nghe gần giống Taiwan, tên tiếng Anh của Đài Loan. Nếu bạn thích những công cụ nhỏ này, hy vọng bạn cũng sẽ yêu Đài Loan thêm một chút.",
+    "feedback": "Báo lỗi / góp ý / đề xuất ứng dụng"
   },
   "th": {
     "appTitle": "เซียนโกะ 9×9",
@@ -4850,7 +4934,9 @@ const masterOverrides = {
     "errBannerText": "เกิดข้อผิดพลาดที่ไม่คาดคิด คุณสามารถรีเซ็ตการตั้งค่าหรือโหลดใหม่ได้",
     "errResetBtn": "รีเซ็ตการตั้งค่า",
     "errReloadBtn": "โหลดใหม่",
-    "errDismiss": "ปิด"
+    "errDismiss": "ปิด",
+    "author": "TaiOne ออกเสียงคล้ายกับคำว่าไต้หวัน ถ้าคุณชอบเครื่องมือเล็ก ๆ เหล่านี้ ก็หวังว่าคุณจะชอบไต้หวันมากขึ้นอีกนิดด้วย",
+    "feedback": "แจ้งปัญหา / ข้อเสนอแนะ / ขอแอปใหม่"
   }
 };
 for (const [c, ov] of Object.entries(masterOverrides)) {
